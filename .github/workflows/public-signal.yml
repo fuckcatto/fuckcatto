@@ -1,32 +1,33 @@
-name: Refresh public commit history
+name: Refresh profile
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 13 * * *'
+    - cron: '19 */6 * * *'
+  issue_comment:
+    types: [created, deleted]
 permissions:
   contents: write
+  issues: read
 concurrency:
-  group: public-profile-signal
+  group: profile-refresh
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.event_name != 'issue_comment' || github.event.issue.number == 1
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/activity.py
-      - name: Validate SVG files
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          from xml.etree import ElementTree as ET
-          for f in Path('assets').glob('*.svg'):
-              ET.parse(f)
-          PY
-      - name: Commit only changed public data
+      - name: Generate public cards
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LASTFM_USERNAME: ${{ secrets.LASTFM_USERNAME }}
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+        run: python3 scripts/update.py
+      - name: Publish changes only
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md assets/commits-*.svg
+          git add README.md music.md assets data/snapshot.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Refresh public commit history'
+          git commit -m 'Refresh profile cards'
           git push

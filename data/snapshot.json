@@ -1,0 +1,214 @@
+{
+  "projects": [
+    {
+      "repo": "Frame-ascii",
+      "title": "frame/",
+      "description": "Image + video to ASCII",
+      "commits": [
+        {
+          "sha": "32bb6a872ecf7a39a09a8574c8c24930282e55e5",
+          "date": "2026-11-24",
+          "message": "Document Studio IV and browser smoke-test procedure"
+        },
+        {
+          "sha": "6287c5fbd70e275196d34bff3025aa307cbb4d43",
+          "date": "2026-11-24",
+          "message": "Add repeatable Chromium smoke test for sample, history, exports and mobile layout"
+        },
+        {
+          "sha": "991f7cba25acae209de78acd41a30fc0ae3b38fd",
+          "date": "2026-11-24",
+          "message": "Harden video recorder errors and cap large raster exports"
+        },
+        {
+          "sha": "c078d0f892f06cbe3e1a13f86df7618869515279",
+          "date": "2026-11-24",
+          "message": "Studio IV: refined workspace, live look thumbnails, Braille rendering, history and video exports"
+        },
+        {
+          "sha": "d178f2a82312ad627c1ffcddc0b5ecdef877982f",
+          "date": "2026-11-24",
+          "message": "Document Frame Studio v3 workflow and verification"
+        },
+        {
+          "sha": "335d0ee403426a9849f408b0d3d0eed3fe2164f0",
+          "date": "2026-11-24",
+          "message": "Frame Studio v3: visual presets, calibrated glyphs, split preview and advanced editor"
+        },
+        {
+          "sha": "f8616252e0fcdb602fa0827860a7f9a31ed07aab",
+          "date": "2026-11-24",
+          "message": "Document v2 image and video workflow, formats, and known limits"
+        },
+        {
+          "sha": "d75219f0fd05a41cfc79cb5fdcc7d39a6554d5d9",
+          "date": "2026-11-24",
+          "message": "Optimize pixel conversion, compact monochrome exports and validate conversion paths"
+        },
+        {
+          "sha": "c229e181d36ff9ae8bda2d1cd1b588a90dd1af34",
+          "date": "2026-11-24",
+          "message": "Upgrade frame/ with image support, presets, enhanced rendering and export controls"
+        },
+        {
+          "sha": "532d01cd8d573474454e45ad0a045258fb895fb8",
+          "date": "2026-11-24",
+          "message": "Add frame/ .nojekyll"
+        },
+        {
+          "sha": "366f5606e0384ebb277663f4e74aad5b0fac7a02",
+          "date": "2026-11-24",
+          "message": "Add frame/ README.md"
+        },
+        {
+          "sha": "8717af32dadb0f6c1b32064cb572e007eb2a3619",
+          "date": "2026-11-24",
+          "message": "Add frame/ index.html"
+        }
+      ]
+    },
+    {
+      "repo": "softreset",
+      "title": "softreset",
+      "description": "Windows diagnostics workspace",
+      "commits": [
+        {
+          "sha": "3629f8cacc6d2d40bb3ab9944d1730d855886e90",
+          "date": "2026-11-13",
+          "message": "Add files via upload"
+        },
+        {
+          "sha": "ab74d84c1d5336d22fe4e946a3d6e1ec136833d7",
+          "date": "2026-11-13",
+          "message": "Create 67"
+        },
+        {
+          "sha": "60ca7324ce093ae837dbc0af4416ff805a46c26b",
+          "date": "2026-11-13",
+          "message": "Add files via upload"
+        },
+        {
+          "sha": "1bc3f68657d86c45a6c150cb145411b169572f52",
+          "date": "2026-11-13",
+          "message": "Create 67"
+        },
+        {
+          "sha": "410aae7a650e7172fefc26ea33b09f73ede68bfa",
+          "date": "2026-11-13",
+          "message": "Add files via upload"
+        },
+        {
+          "sha": "a42307b308aa98c4898f9ec8f59fc85f51c9d85c",
+          "date": "2026-11-13",
+          "message": "Create 67"
+        },
+        {
+          "sha": "07eba526fbf790550b90a033b180b599443d273a",
+          "date": "2026-11-13",
+          "message": "Add files via upload"
+        },
+        {
+          "sha": "da83a0a37c5f7dee79d45722817029ad0f073a02",
+          "date": "2026-11-13",
+          "message": "Create 67"
+        },
+        {
+          "sha": "f3d01432bd34a63dded3687c5274d146555fa5e8",
+          "date": "2026-11-13",
+          "message": "Add files via upload"
+        },
+        {
+          "sha": "b7af82ca69a00d8d03c0316d1927b4ff9e014e0a",
+          "date": "2026-11-13",
+          "message": "Create 67"
+        },
+        {
+          "sha": "4499f0c7a347caaeb920da7ddf1264f4081a1261",
+          "date": "2026-11-13",
+          "message": "Add files via upload"
+        },
+        {
+          "sha": "f11172962dda60b1cc8cf1546d6274dee7df70ec",
+          "date": "2026-11-13",
+          "message": "Create 67"
+        }
+      ]
+    },
+    {
+      "repo": "Soundmap",
+      "title": "Quietmap",
+      "description": "Unofficial music collection tools",
+      "commits": [
+        {
+          "sha": "81c41c590d7fa60471e7e8ce075100e7ae9b071c",
+          "date": "2026-12-09",
+          "message": "Document automatic upstream refresh, pricing contract and deployment verification"
+        },
+        {
+          "sha": "bebb5e18864d5003248630c88fcacf2fa0603173",
+          "date": "2026-12-09",
+          "message": "Release Quietmap 0.6 data and solver improvements"
+        },
+        {
+          "sha": "967360e1d7d4532e2ea3cf79b9b9bd6f7b645ee9",
+          "date": "2026-12-09",
+          "message": "Display artist variants, conflicting-clue recovery, price provenance and useful epic fallback"
+        },
+        {
+          "sha": "83dc633179cab8ba2d65c48d4a43e5e8bb07cc3d",
+          "date": "2026-12-09",
+          "message": "Connect independent pricing feed to collection valuation"
+        },
+        {
+          "sha": "b0cf4a1a476d7e78fc0b7669c49919dc37ac0943",
+          "date": "2026-12-09",
+          "message": "Support separate authorized completed-trade pricing data and sample-based medians"
+        },
+        {
+          "sha": "bd37be14b90a175a1b9c7e4cbe164005deb41558",
+          "date": "2026-12-09",
+          "message": "Fix same-name artist variants and identify conflicting clues without silently relaxing filters"
+        },
+        {
+          "sha": "9860ad043fb832c79b69cf668770cf9234a099a9",
+          "date": "2026-12-09",
+          "message": "Wire automatic artist refresh and separately configurable epic feed into Daki API"
+        },
+        {
+          "sha": "e29a3dafa6e7fd9175353d6833e9313abe472bab",
+          "date": "2026-12-09",
+          "message": "Preserve distinct artists with the same display name"
+        },
+        {
+          "sha": "0398d16e905c95081f3ea2efb62c284ef10c34d2",
+          "date": "2026-12-09",
+          "message": "Automatically refresh validated MIT community artist dataset with safe fallback"
+        },
+        {
+          "sha": "55069a6786f236a2438537facf10691500e969a1",
+          "date": "2026-12-09",
+          "message": "Fix false offline status for older Daki health responses"
+        },
+        {
+          "sha": "5005b013a041fd9ea9269eda78ef7f60608dad28",
+          "date": "2026-12-09",
+          "message": "Connect GitHub Pages to Quietmap Daki via dedicated HTTPS relay"
+        },
+        {
+          "sha": "37b5c45d2ca3a53dc21780a478bc046ca0827e3c",
+          "date": "2026-12-09",
+          "message": "Document four-tool release, automatic authorized data feed, sources and limitations"
+        }
+      ]
+    }
+  ],
+  "guestbook": {
+    "comments": 0,
+    "reactions": {
+      "+1": 0,
+      "heart": 0,
+      "rocket": 0
+    }
+  },
+  "music": null
+}

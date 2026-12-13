@@ -1,0 +1,24 @@
+{
+  "owner": "fuckcatto",
+  "repo": "fuckcatto",
+  "guestbook": 1,
+  "projects": [
+    {
+      "repo": "Frame-ascii",
+      "title": "frame/"
+    },
+    {
+      "repo": "softreset",
+      "title": "softreset"
+    },
+    {
+      "repo": "Soundmap",
+      "title": "Quietmap"
+    }
+  ],
+  "artists": [
+    "Nettspend",
+    "fakemink",
+    "OsamaSon"
+  ]
+}

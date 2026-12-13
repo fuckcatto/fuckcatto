@@ -1,4 +1,4 @@
-name: Refresh public profile signal
+name: Refresh public commit history
 on:
   workflow_dispatch:
   schedule:
@@ -14,11 +14,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/activity.py
+      - name: Validate SVG files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          for f in Path('assets').glob('*.svg'):
+              ET.parse(f)
+          PY
       - name: Commit only changed public data
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/activity.svg
+          git add README.md assets/commits-*.svg
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Refresh public profile signal'
+          git commit -m 'Refresh public commit history'
           git push

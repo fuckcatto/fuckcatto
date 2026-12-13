@@ -1,2 +1,2 @@
-# Studio setup
-The profile README appears on GitHub automatically. Enable the full interactive studio in Settings → Pages → Deploy from a branch → main → /docs → Save. Run Refresh public profile signal manually in Actions for the first real statistics refresh, if the workflow is available. SVG illustrations are decorative, not measured metrics. No external libraries or tracking.
+# Profile
+The root README is the profile. Its light/dark animated artwork lives in assets/. The daily public commit history workflow uses three explicitly named public repositories and no credentials. GitHub supports image animation and expandable details; arbitrary scripts in READMEs are not supported. Existing docs/ portfolio from the previous version is retained but not promoted by the README.

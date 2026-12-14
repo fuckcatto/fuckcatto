@@ -149,15 +149,37 @@ def generate(data, seasonal_date=None):
     generate_replay(data)
     return dict(season=season,recent=recent,pace=pace,counts=counts,dates=[d.isoformat() for d in dates],total=sum(counts),active=sum(n>0 for n in counts))
 
+
+def replay_cycle(data,theme,colors):
+    panel,edge,fg,muted,empty,green=colors
+    changes=data.get('changes',[])[:3]
+    b=card(820,82,panel,edge)
+    if not changes:
+        return svg(820,82,b+text(16,45,'No recent public commits',15,muted),'Development replay')
+    def frame(i,c):
+        return (text(16,25,c['title'],16,fg,700)+text(804,25,c['date'][5:]+' · '+c['sha'][:7],12,muted,400,'text-anchor="end"')
+                +text(16,49,shorten(c['message'],85),15,fg)
+                +''.join(f'<rect x="{16+j*18}" y="66" width="13" height="3" rx="1.5" fill="{fg if j==i else edge}"/>' for j in range(len(changes)))
+                +text(804,69,f'{i+1} / {len(changes)}',10,muted,400,'text-anchor="end"'))
+    if len(changes)==1:return svg(820,82,b+frame(0,changes[0]),'Development replay')
+    n=len(changes);times=';'.join(str(j/n) for j in range(n+1))
+    b+='<g class="still">'+frame(0,changes[0])+'</g><g class="animated">'
+    for i,c in enumerate(changes):
+        values=';'.join('1' if j%n==i else '0' for j in range(n+1))
+        b+=f'<g opacity="{1 if i==0 else 0}">'+frame(i,c)+f'<animate attributeName="opacity" values="{values}" keyTimes="{times}" calcMode="discrete" dur="{n*6.5}s" repeatCount="indefinite"/></g>'
+    return svg(820,82,b+'</g>','Development replay — recent public commits, rotating every 6.5 seconds')
+
+
 def generate_replay(data):
     changes=data.get('changes',[])[:3]
     for theme,(panel,edge,fg,muted,empty,green) in THEMES.items():
         red='#e47c82' if theme=='dark' else '#a83c43'
         inset='#111315' if theme=='dark' else '#e6e0d5'
+        save(f'replay-cycle-{theme}.svg',replay_cycle(data,theme,(panel,edge,fg,muted,empty,green)))
         for i,c in enumerate(changes):
             q=(data.get('commit_details') or {}).get(c['sha'])
-            b=card(820,64,panel,edge)+text(16,24,c['title'],16,fg,700)+text(804,24,c['date'][5:]+' · '+c['sha'][:7],12,muted,400,'text-anchor="end"')+text(16,46,shorten(c['message'],72),15,fg)+text(804,46,'+',18,muted,400,'text-anchor="end"')
-            save(f'replay-{i}-{theme}.svg',svg(820,64,b,c['title']+' '+c['message']+' — expand code changes'))
+            b=card(820,64,panel,edge)+text(16,24,c['title'],16,fg,700)+text(804,24,c['date'][5:]+' · '+c['sha'][:7],12,muted,400,'text-anchor="end"')+text(16,46,shorten(c['message'],72),15,fg)+text(804,46,'↗',14,muted,400,'text-anchor="end"')
+            save(f'replay-{i}-{theme}.svg',svg(820,64,b,c['title']+' '+c['message']+' — view commit'))
             b=card(820,148,panel,edge)+text(16,24,'Code changes',15,fg,700)+text(804,24,'View commit ↗',12,muted,400,'text-anchor="end"')
             if q:
                 b+=text(16,48,str(q['file_count'])+' changed file'+('s' if q['file_count']!=1 else ''),13,muted)+text(735,48,'−'+str(q['deletions']),13,red,600,'text-anchor="end"')+text(804,48,'+'+str(q['additions']),13,green,600,'text-anchor="end"')
@@ -174,16 +196,26 @@ def picture(stem,alt,width='100%'):
     return f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/living/{stem}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/living/{stem}-light.svg"><img src="assets/living/{stem}-dark.svg" alt="{escape(alt, {chr(34):"&quot;"})}" width="{width}"></picture>'
 
 
+
 def snippet(data):
+    changes=data.get('changes',[])[:3]
+    body=picture('replay-cycle','Development replay: rotating recent public commits')
+    if changes:
+        c=changes[0]
+        url=f'https://github.com/{OWNER}/{c["repo"]}/commit/{c["sha"]}'
+        body+='\n\n### Code changes\n\n'+f'<a href="{url}">'+picture('diff-0','Code changes for '+c['title']+' · '+c['sha'][:7]+' · view full commit')+'</a>'
+    return body+'\n'
+
+def site_snippet(data,code=False):
     lines=[]
     for i,c in enumerate(data.get('changes',[])[:3]):
-        q=(data.get('commit_details') or {}).get(c['sha'])
         url=f'https://github.com/{OWNER}/{c["repo"]}/commit/{c["sha"]}'
-        summary=picture(f'replay-{i}',c['title']+' · '+c['date']+' · '+c['message']+' · expand code changes')
-        alt=(f'Code changes: {q["file_count"]} files, +{q["additions"]}, −{q["deletions"]}. Open full commit' if q else 'Open full commit')
-        detail=picture(f'diff-{i}',alt)
-        lines.append(f'<details class="commit-entry">\n<summary>{summary}</summary>\n<p align="center"><a href="{url}">{detail}</a></p>\n</details>')
-    return '\n\n'.join(lines)+'\n'
+        cls='code-slide' if code else 'replay-slide'
+        stem=f'diff-{i}' if code else f'replay-{i}'
+        alt=('Code changes for '+c['title']+' · '+c['sha'][:7]+' · view full commit') if code else c['title']+' · '+c['message']
+        hidden=' hidden' if i else ''
+        lines.append(f'<div class="{cls}"{hidden}><a href="{url}">'+picture(stem,alt)+'</a></div>')
+    return '\n'.join(lines)+'\n'
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--refresh',action='store_true');args=parser.parse_args()
@@ -192,7 +224,9 @@ if __name__=='__main__':
         if not readme.exists():continue
         original=readme.read_text(encoding='utf-8')
         marker=r'<!-- living:begin -->.*?<!-- living:end -->'
-        updated,n=re.subn(marker,lambda _: '<!-- living:begin -->\n'+snippet(data)+'<!-- living:end -->',original,flags=re.S)
+        updated,n=re.subn(marker,lambda _: '<!-- living:begin -->\n'+(site_snippet(data) if readme.suffix=='.html' else snippet(data))+'<!-- living:end -->',original,flags=re.S)
+        if readme.suffix=='.html':
+            updated=re.sub(r'<!-- diff:begin -->.*?<!-- diff:end -->',lambda _: '<!-- diff:begin -->\n'+site_snippet(data,True)+'<!-- diff:end -->',updated,flags=re.S)
         if n>1:raise ValueError('Duplicate living feature markers')
         if n:readme.write_text(updated,encoding='utf-8')
     (ROOT/'data/living-state.json').write_text(json.dumps(state,indent=2));print('Generated public features:',state['season'],state['recent'],'recent commits')

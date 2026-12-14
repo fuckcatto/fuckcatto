@@ -3,27 +3,34 @@
   const $ = id => document.getElementById(id);
   const list = $('replay-list');
   if (list) {
-    const entries = [...list.querySelectorAll(':scope > details')];
-    const prev = $('replay-prev'), next = $('replay-next');
-    let selected = -1;
-    const sync = () => {
-      prev.disabled = !entries.length || selected === 0;
-      next.disabled = !entries.length || selected === entries.length - 1;
-    };
-    function select(i) {
-      if (i < 0 || i >= entries.length) return;
-      selected = i;
-      entries.forEach((entry, j) => { entry.open = j === i; });
-      sync();
+    const entries = [...list.querySelectorAll('.replay-slide')];
+    const diffs = [...document.querySelectorAll('#code-list .code-slide')];
+    const prev = $('replay-prev'), next = $('replay-next'), label = $('replay-index');
+    let index = 0, timer;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    function show(i) {
+      if (!entries.length) return;
+      index = (i + entries.length) % entries.length;
+      entries.forEach((entry, j) => { entry.hidden = j !== index; });
+      diffs.forEach((entry, j) => { entry.hidden = j !== index; });
+      if (label) label.textContent = (index + 1) + ' / ' + entries.length;
     }
-    entries.forEach((entry, i) => entry.addEventListener('toggle', () => {
-      if (entry.open) { selected = i; entries.forEach((other, j) => { if (j !== i) other.open = false; }); }
-      else if (selected === i) selected = -1;
-      sync();
-    }));
-    prev.addEventListener('click', () => select(selected < 0 ? entries.length - 1 : selected - 1));
-    next.addEventListener('click', () => select(selected < 0 ? 0 : selected + 1));
-    sync();
+    function schedule() {
+      clearInterval(timer);
+      if (!reduced.matches && !document.hidden && entries.length > 1 && !list.matches(':hover') && !list.contains(document.activeElement) && !$('code-list').contains(document.activeElement) && !$('code-list').matches(':hover')) timer = setInterval(() => show(index + 1), 6500);
+    }
+    prev.disabled = next.disabled = entries.length < 2;
+    prev.addEventListener('click', () => { show(index - 1); schedule(); });
+    next.addEventListener('click', () => { show(index + 1); schedule(); });
+    for (const node of [list, $('code-list')]) {
+      node.addEventListener('mouseenter', schedule);
+      node.addEventListener('mouseleave', schedule);
+      node.addEventListener('focusin', schedule);
+      node.addEventListener('focusout', () => setTimeout(schedule, 0));
+    }
+    document.addEventListener('visibilitychange', schedule);
+    reduced.addEventListener('change', schedule);
+    show(0); schedule();
   }
   const audio = $('profile-audio');
   if (!audio) return;

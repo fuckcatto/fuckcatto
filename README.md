@@ -1,29 +1,27 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg"><img src="assets/header-dark.svg" alt="catto. — animated official GitHub mark" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/index-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/index-light.svg"><img src="assets/index-dark.svg" alt="catto. / personal index" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg"><img src="assets/telemetry-dark.svg" alt="Public repo sample: 11 repositories, 280 observed commits across 12 active days" width="100%"></picture>
+
+<details>
+<summary><b>Commit terrain</b> · 3D view</summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/terrain-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/terrain-light.svg"><img src="assets/terrain-dark.svg" alt="Isometric visualization of observed public repository commits" width="100%"></picture>
+
+</details>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/metrics-light.svg"><img src="assets/metrics-dark.svg" alt="Primary languages of selected public repositories and star and fork totals" width="100%"></picture>
 
 ### Work
 
-<p align="center"><a href="https://github.com/fuckcatto/Frame-ascii"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-frame-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-frame-light.svg"><img src="assets/project-frame-dark.svg" alt="frame/ — Image &amp; video → ASCII" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/softreset"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-reset-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-reset-light.svg"><img src="assets/project-reset-dark.svg" alt="softreset — PC diagnostic workflows" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/Soundmap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-quiet-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-quiet-light.svg"><img src="assets/project-quiet-dark.svg" alt="Quietmap — Music collection tools" width="32.5%"></picture></a></p>
+<p align="center"><a href="https://github.com/fuckcatto/Frame-ascii"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-frame-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-frame-light.svg"><img src="assets/work-frame-dark.svg" alt="frame/" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/softreset"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-softreset-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-softreset-light.svg"><img src="assets/work-softreset-dark.svg" alt="softreset" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/Soundmap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-quietmap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-quietmap-light.svg"><img src="assets/work-quietmap-dark.svg" alt="Quietmap" width="32.5%"></picture></a></p>
 
-<a href="https://github.com/fuckcatto?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/all-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/all-light.svg"><img src="assets/all-dark.svg" alt="All repositories" width="100%"></picture></a>
+<a href="https://github.com/fuckcatto?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repos-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repos-light.svg"><img src="assets/repos-dark.svg" alt="View all repositories" width="100%"></picture></a>
 
 ### Music
 
-<!-- music:begin -->
-<p align="center"><a href="https://open.spotify.com/search/Nettspend"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/music-0-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/music-0-light.svg"><img src="assets/music-0-dark.svg" alt="Nettspend on Spotify" width="32.5%"></picture></a> <a href="https://open.spotify.com/search/fakemink"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/music-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/music-1-light.svg"><img src="assets/music-1-dark.svg" alt="fakemink on Spotify" width="32.5%"></picture></a> <a href="https://open.spotify.com/search/OsamaSon"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/music-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/music-2-light.svg"><img src="assets/music-2-dark.svg" alt="OsamaSon on Spotify" width="32.5%"></picture></a></p>
-<!-- music:end -->
+<p align="center"><a href="https://open.spotify.com/artist/2jl4qd6UbzeCmImT4nWbtA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/artist-01-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/artist-01-light.svg"><img src="assets/artist-01-dark.svg" alt="Nettspend on Spotify" width="32.5%"></picture></a> <a href="https://open.spotify.com/artist/0qc4BFxcwRFZfevTck4fOi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/artist-02-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/artist-02-light.svg"><img src="assets/artist-02-dark.svg" alt="fakemink on Spotify" width="32.5%"></picture></a> <a href="https://open.spotify.com/artist/0uj6QiPsPfK8ywLC7uwBE1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/artist-03-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/artist-03-light.svg"><img src="assets/artist-03-dark.svg" alt="OsamaSon on Spotify" width="32.5%"></picture></a></p>
 
-<details>
-<summary><b>Activity</b></summary>
-
-<br>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg"><img src="assets/activity-dark.svg" alt="Latest public commit history, twelve revisions per project" width="100%"></picture>
-
-<!-- revisions:begin -->
-<p align="center"><a href="https://github.com/fuckcatto/Frame-ascii/commit/32bb6a872ecf7a39a09a8574c8c24930282e55e5"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/revision-Frame-ascii-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/revision-Frame-ascii-light.svg"><img src="assets/revision-Frame-ascii-dark.svg" alt="frame/ latest commit" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/softreset/commit/3629f8cacc6d2d40bb3ab9944d1730d855886e90"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/revision-softreset-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/revision-softreset-light.svg"><img src="assets/revision-softreset-dark.svg" alt="softreset latest commit" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/Soundmap/commit/81c41c590d7fa60471e7e8ce075100e7ae9b071c"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/revision-Soundmap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/revision-Soundmap-light.svg"><img src="assets/revision-Soundmap-dark.svg" alt="Quietmap latest commit" width="32.5%"></picture></a></p>
-<!-- revisions:end -->
-
-</details>
+<a href="https://open.spotify.com/user/31elix3svv4vohmikr6ipavnfq4y"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/spotify-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/spotify-light.svg"><img src="assets/spotify-dark.svg" alt="My Spotify profile" width="100%"></picture></a>
 
 <details>
 <summary><b>Appearance</b></summary>
@@ -127,3 +125,4 @@ Try again.
 </details>
 
 </details>
+

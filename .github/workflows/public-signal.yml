@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - scripts/update.py
+      - scripts/dashboard.py
       - config.json
 permissions:
   contents: write
@@ -21,6 +22,8 @@ jobs:
         run: |
           python3 -m py_compile scripts/update.py
           python3 scripts/update.py
+          python3 -m py_compile scripts/dashboard.py
+          python3 scripts/dashboard.py
       - name: Publish changed cards
         run: |
           git config user.name 'github-actions[bot]'

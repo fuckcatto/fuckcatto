@@ -49,8 +49,8 @@ g=snap['guestbook']; r=g['reactions']; total=sum(r.values())
 mode=max(r,key=r.get) if total else None
 state={'+1':'WAVING','heart':'HEART MODE','rocket':'LAUNCH MODE',None:'IDLE'}[mode]
 for theme,bg,panel,ink,mut,line,accent,shade,cat,eye in [
-    ('dark','#111113','#19191c','#f2efeb','#9e9b9e','#353438','#ff5e77','#29272c','#efeeeb','#161518'),
-    ('light','#f3f1ed','#fffdf9','#212025','#69656c','#d7d2d0','#c52c53','#e7e1de','#27242a','#f3f1ed')]:
+    ('dark','#0d1117','#151b23','#f0f6fc','#9198a1','#30363d','#f0f6fc','#151b23','#f0f6fc','#0d1117'),
+    ('light','#ffffff','#f6f8fa','#1f2328','#59636e','#d1d9e0','#1f2328','#f6f8fa','#1f2328','#ffffff')]:
     a=start(900,180,bg,line)+mono(20,20,'PUBLIC CODE / LAST 12 COMMITS',11,ink)+mono(880,20,'LATEST →',10,mut,'text-anchor="end"')
     for i,h in enumerate(snap['projects']):
         y=59+i*40

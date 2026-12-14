@@ -28,8 +28,9 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/living data/living.json data/living-state.json FEATURES.md
+          git add assets/living assets/extra data/living.json data/living-state.json FEATURES.md
           if [ -f README.md ]; then git add README.md; fi
+          if [ -f index.html ]; then git add index.html; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh living profile artwork'
           git pull --rebase

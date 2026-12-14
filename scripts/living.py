@@ -44,7 +44,62 @@ def refresh():
                 msg=c['commit']['message'].splitlines()[0][:100]
                 changes.append({'repo':name,'title':FEATURED[name],'date':c['commit']['committer']['date'][:10],'sha':c['sha'],'message':msg})
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
-    return dict(as_of=today,public_repositories=len(public),counts=dict(counts),languages=dict(langs),releases=releases,changes=sorted(changes,key=lambda x:x['date'],reverse=True)[:3])
+    changes=sorted(changes,key=lambda x:x['date'],reverse=True)[:3]
+    return dict(as_of=today,public_repositories=len(public),counts=dict(counts),languages=dict(langs),releases=releases,changes=changes,code_change=code_details(changes[0] if changes else None))
+
+def code_details(change):
+    if not change:return None
+    try:
+        detail=get(f'repos/{OWNER}/{change["repo"]}/commits/{change["sha"]}')
+        stats=detail['stats']; files=detail.get('files',[])
+        ranked=sorted((f for f in files if f['additions']+f['deletions']>0),key=lambda f:-(f['additions']+f['deletions']))[:2]
+        return dict(sha=change['sha'],additions=stats['additions'],deletions=stats['deletions'],file_count=len(files),files=[dict(path=f['filename'],additions=f['additions'],deletions=f['deletions']) for f in ranked])
+    except (urllib.error.URLError,KeyError,ValueError,TimeoutError):
+        return None
+
+def shorten(value,n):
+    value=str(value)
+    return value if len(value)<=n else value[:n-1]+'…'
+
+def generate_insights(data):
+    changes=data.get('changes',[])[:3]
+    extra=ROOT/'assets/extra';extra.mkdir(parents=True,exist_ok=True)
+    for theme,(panel,edge,fg,muted,empty,green) in THEMES.items():
+        red='#e47c82' if theme=='dark' else '#a83c43'
+        b=card(820,148,panel,edge)+text(16,24,'Development replay',16,fg,700)+text(804,24,'Recent public commits · oldest first',11,muted,400,'text-anchor="end"')
+        if changes:
+            if len(changes)>1:b+=f'<path d="M21 51V{51+31*(len(changes)-1)}" stroke="{edge}" stroke-width="2"/>'
+            for i,c in enumerate(reversed(changes)):
+                y=51+i*31
+                b+=f'<circle cx="21" cy="{y}" r="4" fill="{green if i==len(changes)-1 else muted}"/>'
+                b+=text(35,y+4,c['date'][5:],12,muted)+text(83,y+4,c['title'],14,fg,700)+text(164,y+4,shorten(c['message'],68),14,fg)
+        else:b+=text(16,62,'No recent public commits available.',14,muted)
+        content=svg(820,148,b,'Development replay: recent public commits in chronological order')
+        ET.fromstring(content);(extra/f'project-insights-{theme}.svg').write_text(content,encoding='utf-8')
+        b=card(820,144,panel,edge)+text(16,24,'Code changes',16,fg,700)+text(804,24,'Latest public commit',11,muted,400,'text-anchor="end"')
+        if changes:
+            c=changes[0];info=data.get('code_change') or {}
+            b+=text(16,49,c['title']+' · '+c['sha'][:7],13,muted,600)+text(16,70,shorten(c['message'],85),15,fg,600)
+            if info.get('sha')==c['sha']:
+                b+=text(804,48,'+'+str(info['additions']),13,green,700,'text-anchor="end"')
+                b+=text(730,48,'−'+str(info['deletions']),13,red,700,'text-anchor="end"')
+                b+=f'<path d="M16 83H804" stroke="{edge}"/>'
+                for i,f in enumerate(info['files'][:2]):
+                    y=103+i*22
+                    b+=text(16,y,shorten(f['path'],72),13,muted)+text(730,y,'−'+str(f['deletions']),12,red,600,'text-anchor="end"')+text(804,y,'+'+str(f['additions']),12,green,600,'text-anchor="end"')
+            else:b+=text(16,107,'Line counts unavailable · open commit for details',13,muted)
+        else:b+=text(16,62,'No recent public commits available.',14,muted)
+        content=svg(820,144,b,'Code changes: latest public commit and changed file line counts')
+        ET.fromstring(content);(extra/f'change-insights-{theme}.svg').write_text(content,encoding='utf-8')
+
+def code_snippet(data):
+    body='<picture><source media="(prefers-color-scheme: dark)" srcset="assets/extra/change-insights-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/extra/change-insights-light.svg"><img src="assets/extra/change-insights-dark.svg" alt="Latest public commit and changed file line counts" width="100%"></picture>'
+    changes=data.get('changes',[])
+    if changes:
+        c=changes[0];url=f'https://github.com/{OWNER}/{c["repo"]}/commit/{c["sha"]}'
+        return f'<a href="{url}">{body}</a>'
+    return body
+
 def text(x,y,s,size,fill,weight=400,extra=''):
     return f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" font-size="{size}" font-weight="{weight}" fill="{fill}" {extra}>{escape(str(s))}</text>'
 def svg(w,h,body,description):
@@ -122,6 +177,7 @@ def generate(data, seasonal_date=None):
                     if days>=0:status='Launch today' if days==0 else f'Launch in {days} days'
             b=card(220,29,panel,edge)+text(9,19,label+' · '+status,10,fg,500)
             save(f'release-{name}-{theme}.svg',svg(220,29,b,label+' '+status))
+    generate_insights(data)
     return dict(season=season,recent=recent,pace=pace,counts=counts,dates=[d.isoformat() for d in dates],total=sum(counts),active=sum(n>0 for n in counts))
 def picture(stem,alt,width='100%'):
     return f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/living/{stem}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/living/{stem}-light.svg"><img src="assets/living/{stem}-dark.svg" alt="{escape(alt, {chr(34):"&quot;"})}" width="{width}"></picture>'
@@ -134,11 +190,13 @@ def snippet(data):
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--refresh',action='store_true');args=parser.parse_args()
     data=refresh() if args.refresh else json.loads(DATA.read_text()); state=generate(data,dt.datetime.now(dt.timezone.utc).date() if args.refresh else None);DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n');(ROOT/'FEATURES.md').write_text(snippet(data));
-    readme=ROOT/'README.md'
-    if readme.exists():
+    for readme in (ROOT/'README.md', ROOT/'index.html'):
+        if not readme.exists():continue
         original=readme.read_text(encoding='utf-8')
         marker=r'<!-- living:begin -->.*?<!-- living:end -->'
         updated,n=re.subn(marker,lambda _: '<!-- living:begin -->\n'+snippet(data)+'<!-- living:end -->',original,flags=re.S)
-        if n==1:readme.write_text(updated,encoding='utf-8')
-        elif n>1:raise ValueError('Duplicate living feature markers')
+        if n>1:raise ValueError('Duplicate living feature markers')
+        updated,m=re.subn(r'<!-- code:begin -->.*?<!-- code:end -->',lambda _: '<!-- code:begin -->\n'+code_snippet(data)+'\n<!-- code:end -->',updated,flags=re.S)
+        if m>1:raise ValueError('Duplicate code feature markers')
+        if n or m:readme.write_text(updated,encoding='utf-8')
     (ROOT/'data/living-state.json').write_text(json.dumps(state,indent=2));print('Generated public features:',state['season'],state['recent'],'recent commits')

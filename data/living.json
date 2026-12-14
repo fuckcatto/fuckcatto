@@ -59,5 +59,23 @@
       "sha": "32bb6a872ecf7a39a09a8574c8c24930282e55e5",
       "message": "Document Studio IV and browser smoke-test procedure"
     }
-  ]
+  ],
+  "code_change": {
+    "sha": "09024a85e4a9dad1046215a4c33a6b0caa156fb6",
+    "additions": 467,
+    "deletions": 0,
+    "file_count": 8,
+    "files": [
+      {
+        "path": "beta/engine.js",
+        "additions": 437,
+        "deletions": 0
+      },
+      {
+        "path": "beta/app.js",
+        "additions": 16,
+        "deletions": 0
+      }
+    ]
+  }
 }

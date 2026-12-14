@@ -1,97 +1,23 @@
-# Projects
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/projects-header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/projects-header-light.svg"><img src="assets/portfolio/projects-header-dark.svg" alt="Projects — 14 public repositories" width="100%"></picture>
 
-[← Profile](README.md)
+<a href="https://github.com/fuckcatto"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/link-back-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/link-back-light.svg"><img src="assets/portfolio/link-back-dark.svg" alt="Back to profile" width="30%"></picture></a>
 
-A directory of public projects, with direct links to source and releases.
+### Currently building
 
-- [nothing.](#nothing)
-- [Resona](#resona)
-- [frame/](#frame-ascii)
-- [vexa](#vexa)
-- [kyro](#kyro)
-- [softreset](#softreset)
-- [app](#app)
-- [formline](#formline)
-- [Catto](#catto)
-- [bs-idk](#bs-idk)
-- [quiet](#quiet)
-- [Quietmap](#soundmap)
-- [Profile](#fuckcatto)
+<p align="center"><a href="https://github.com/fuckcatto/nothing"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/nothing-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/nothing-light.svg"><img src="assets/portfolio/nothing-dark.svg" alt="nothing. — Extensions &amp; app modifications" width="100%"></picture></a></p>
 
-## nothing
+<p align="center"><a href="https://github.com/fuckcatto/resona"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/resona-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/resona-light.svg"><img src="assets/portfolio/resona-dark.svg" alt="Resona — Audio conversion for Roblox" width="49%"></picture></a> <a href="https://github.com/fuckcatto/Frame-ascii"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/frame-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/frame-light.svg"><img src="assets/portfolio/frame-dark.svg" alt="frame/ — ASCII visual tools" width="49%"></picture></a></p>
 
-Extensions and application modifications.
+### More projects
 
-[Source code](https://github.com/fuckcatto/nothing) · [Releases](https://github.com/fuckcatto/nothing/releases)
+<p align="center"><a href="https://github.com/fuckcatto/app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/repo-app-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/repo-app-light.svg"><img src="assets/portfolio/repo-app-dark.svg" alt="app — C#" width="49%"></picture></a> <a href="https://github.com/fuckcatto/bs-idk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/repo-bs-idk-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/repo-bs-idk-light.svg"><img src="assets/portfolio/repo-bs-idk-dark.svg" alt="bs-idk — HTML" width="49%"></picture></a></p>
 
-## resona
+<p align="center"><a href="https://github.com/fuckcatto/Catto"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/repo-catto-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/repo-catto-light.svg"><img src="assets/portfolio/repo-catto-dark.svg" alt="Catto" width="49%"></picture></a> <a href="https://github.com/fuckcatto/devfront"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/repo-devfront-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/repo-devfront-light.svg"><img src="assets/portfolio/repo-devfront-dark.svg" alt="Devfront" width="49%"></picture></a></p>
 
-Audio conversion tools for Roblox.
+<p align="center"><a href="https://github.com/fuckcatto/formline"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/repo-formline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/repo-formline-light.svg"><img src="assets/portfolio/repo-formline-dark.svg" alt="formline — JavaScript" width="49%"></picture></a> <a href="https://github.com/fuckcatto/fuckcatto"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/repo-fuckcatto-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/repo-fuckcatto-light.svg"><img src="assets/portfolio/repo-fuckcatto-dark.svg" alt="Profile — Profile source · Python" width="49%"></picture></a></p>
 
-[Source code](https://github.com/fuckcatto/resona) · [Releases](https://github.com/fuckcatto/resona/releases)
+<p align="center"><a href="https://github.com/fuckcatto/kyro"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/repo-kyro-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/repo-kyro-light.svg"><img src="assets/portfolio/repo-kyro-dark.svg" alt="kyro — HTML" width="49%"></picture></a> <a href="https://github.com/fuckcatto/quiet"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/repo-quiet-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/repo-quiet-light.svg"><img src="assets/portfolio/repo-quiet-dark.svg" alt="quiet" width="49%"></picture></a></p>
 
-## Frame-ascii
+<p align="center"><a href="https://github.com/fuckcatto/softreset"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/repo-softreset-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/repo-softreset-light.svg"><img src="assets/portfolio/repo-softreset-dark.svg" alt="softreset — TypeScript" width="49%"></picture></a> <a href="https://github.com/fuckcatto/Soundmap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/repo-soundmap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/repo-soundmap-light.svg"><img src="assets/portfolio/repo-soundmap-dark.svg" alt="Quietmap — Soundmap fan tools" width="49%"></picture></a></p>
 
-ASCII visual tools.
-
-[Source code](https://github.com/fuckcatto/Frame-ascii) · [Releases](https://github.com/fuckcatto/Frame-ascii/releases)
-
-## vexa
-
-Public repository.
-
-[Source code](https://github.com/fuckcatto/vexa) · [Releases](https://github.com/fuckcatto/vexa/releases)
-
-## kyro
-
-Public repository.
-
-[Source code](https://github.com/fuckcatto/kyro) · [Releases](https://github.com/fuckcatto/kyro/releases)
-
-## softreset
-
-Public repository.
-
-[Source code](https://github.com/fuckcatto/softreset) · [Releases](https://github.com/fuckcatto/softreset/releases)
-
-## app
-
-Public repository.
-
-[Source code](https://github.com/fuckcatto/app) · [Releases](https://github.com/fuckcatto/app/releases)
-
-## formline
-
-Public repository.
-
-[Source code](https://github.com/fuckcatto/formline) · [Releases](https://github.com/fuckcatto/formline/releases)
-
-## Catto
-
-Public repository.
-
-[Source code](https://github.com/fuckcatto/Catto) · [Releases](https://github.com/fuckcatto/Catto/releases)
-
-## bs-idk
-
-Public repository.
-
-[Source code](https://github.com/fuckcatto/bs-idk) · [Releases](https://github.com/fuckcatto/bs-idk/releases)
-
-## quiet
-
-Public repository.
-
-[Source code](https://github.com/fuckcatto/quiet) · [Releases](https://github.com/fuckcatto/quiet/releases)
-
-## Soundmap
-
-Fan-made Soundmap tools.
-
-[Source code](https://github.com/fuckcatto/Soundmap) · [Releases](https://github.com/fuckcatto/Soundmap/releases)
-
-## fuckcatto
-
-Source for this profile and its generated assets.
-
-[Source code](https://github.com/fuckcatto/fuckcatto) · [Releases](https://github.com/fuckcatto/fuckcatto/releases)
+<p align="center"><a href="https://github.com/fuckcatto/vexa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/repo-vexa-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/repo-vexa-light.svg"><img src="assets/portfolio/repo-vexa-dark.svg" alt="vexa — Roblox scripts" width="49%"></picture></a></p>

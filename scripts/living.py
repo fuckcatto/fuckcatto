@@ -9,6 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data/living.json'; OUT=ROOT/'assets/living'; OUT.mkdir(parents=True,exist_ok=True)
 OWNER='fuckcatto'
 FEATURED={'nothing':'nothing.','resona':'Resona','Frame-ascii':'frame/'}
+AVAILABILITY={'nothing':'In development','resona':'Experimental beta','Frame-ascii':'Public tool'}
 SAMPLE=['Frame-ascii','softreset','Soundmap','formline','kyro','app','bs-idk','quiet','resona','nothing']
 MARK='M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656'
 THEMES={'dark':('#1a1c20','#30333a','#eeeff1','#a0a4ad','#30343a','#59bd80'),'light':('#f9f5ec','#d0c7b8','#282724','#71695e','#e4e0d8','#377b42')}
@@ -23,10 +24,11 @@ def refresh():
         if len(batch)<100:break
     else:raise RuntimeError('Repository listing truncated')
     public={r['name']:r for r in repos if not r['private'] and not r['archived'] and r['name'].lower()!=OWNER}
-    seen=set();counts=Counter();langs=Counter();releases={};changes=[]
+    seen=set();counts=Counter();langs=Counter();releases={};changes=[];project_releases={};stars=0
     for name in SAMPLE:
         if name not in public:continue
         meta=public[name]
+        stars+=meta.get('stargazers_count',0)
         if meta.get('language'):langs[meta['language']]+=1
         try: commits=get(f'repos/{OWNER}/{name}/commits?per_page=100')
         except urllib.error.HTTPError as e:
@@ -35,18 +37,20 @@ def refresh():
         for c in commits:
             sha=c['sha']; day=c['commit']['committer']['date'][:10]
             if sha not in seen:seen.add(sha);counts[day]+=1
-        if name in FEATURED:
+        if name in FEATURED or name in ('app','formline'):
             rs=get(f'repos/{OWNER}/{name}/releases?per_page=100')
             published=[r for r in rs if not r['draft']]
             stable=next((r for r in published if not r['prerelease']),None)
             rel=stable or (published[0] if published else None)
-            releases[name]={'label':('Pre-release ' if rel['prerelease'] else '')+rel['tag_name'] if rel else 'No published release','url':rel['html_url'] if rel else f'https://github.com/{OWNER}/{name}/releases'}
+            if rel:project_releases[name]=dict(tag=rel['tag_name'],date=rel['published_at'],pre=rel['prerelease'])
+            if name in FEATURED:releases[name]={'label':('Pre-release ' if rel['prerelease'] else '')+rel['tag_name'] if rel else AVAILABILITY[name],'url':rel['html_url'] if rel else f'https://github.com/{OWNER}/{name}'}
+        if name in FEATURED:
             for c in commits[:2]:
                 msg=c['commit']['message'].splitlines()[0][:100]
                 changes.append({'repo':name,'title':FEATURED[name],'date':c['commit']['committer']['date'][:10],'timestamp':c['commit']['committer']['date'],'sha':c['sha'],'message':msg})
     today=dt.datetime.now(dt.timezone.utc).date().isoformat()
     changes=sorted(changes,key=lambda x:x.get('timestamp',x['date']),reverse=True)[:3]
-    return dict(as_of=today,public_repositories=len(public),counts=dict(counts),languages=dict(langs),releases=releases,changes=changes,commit_details={c['sha']:code_details(c) for c in changes})
+    return dict(as_of=today,public_repositories=len(public)+sum(1 for r in repos if not r['private'] and not r['archived'] and r['name'].lower()==OWNER.lower()),stars=stars,project_releases=project_releases,counts=dict(counts),languages=dict(langs),releases=releases,changes=changes,commit_details={c['sha']:code_details(c) for c in changes})
 
 
 def code_details(change):
@@ -137,7 +141,8 @@ def generate(data, seasonal_date=None):
             b=card(820,49,panel,edge)+text(12,18,c['title'],12,fg,700)+text(807,18,c['date']+' · '+c['sha'][:7],10,muted,400,'text-anchor="end"')+text(12,35,msg,12,muted)+text(807,35,'↗',13,muted,400,'text-anchor="end"')
             save(f'change-{i}-{theme}.svg',svg(820,49,b,'Public commit: '+c['title']+' '+msg))
         for name,label in FEATURED.items():
-            rel=data['releases'].get(name,{'label':'Not available'});status=rel['label'][:35]
+            rel=data['releases'].get(name,{'label':AVAILABILITY[name]});status=rel['label'][:35]
+            if status=='No published release':status=AVAILABILITY[name]
             schedule=ROOT/'data/release-dates.json'
             if schedule.exists():
                 launch=json.loads(schedule.read_text()).get(name)
@@ -217,6 +222,39 @@ def site_snippet(data,code=False):
         lines.append(f'<div class="{cls}"{hidden}><a href="{url}">'+picture(stem,alt)+'</a></div>')
     return '\n'.join(lines)+'\n'
 
+
+def update_profile_html(data):
+    path=ROOT/'index.html'
+    original=path.read_text(encoding='utf-8')
+    marker=r'/\* profile-data:begin \*/(.*?)/\* profile-data:end \*/'
+    match=re.search(marker,original,flags=re.S)
+    if not match:return
+    profile=json.loads(match.group(1))
+    profile.update(counts=data['counts'],asOf=data['as_of'],languages=data['languages'],stars=data.get('stars',0),publicRepositories=data['public_repositories'])
+    for p in profile['projects']:
+        rel=data.get('project_releases',{}).get(p['id'])
+        if rel:
+            p['release']=rel
+            if p['id'] in ('app','formline'):p['state']='Pre-release' if rel['pre'] else rel['tag']
+        else:p.pop('release',None)
+    previous={c.get('sha'):c for c in profile.get('changes',[]) if c.get('sha')}
+    changes=[]
+    for c in data.get('changes',[]):
+        q=(data.get('commit_details') or {}).get(c['sha']) or {}
+        old=previous.get(c['sha'],{})
+        message=c['message']
+        milestone=bool(re.search(r'\b(ship|publish|release|launch|introduce|add|document)\w*\b',message,re.I))
+        changes.append(dict(repo=c['repo'],name=c['title'],date=c['date'],sha=c['sha'],title=old.get('title',message),desc=old.get('desc','Public commit · '+c['sha'][:7]),type=old.get('type','Milestone' if milestone else 'Commit'),adds=q.get('additions',0),removes=q.get('deletions',0),n=q.get('file_count',0),files=[[x['path'],x['additions'],x['deletions']] for x in q.get('files',[])]))
+    events=list(changes)
+    for p in profile['projects']:
+        r=p.get('release')
+        if r and not r.get('pre') and r.get('date'):
+            events.append(dict(repo=p['id'],name=p['name'],date=r['date'][:10],title=p['name']+' '+r['tag']+' released',desc='Public release on GitHub.',type='Release',tag=r['tag']))
+    profile['changes']=changes;profile['replay']=sorted(events,key=lambda x:x['date'],reverse=True)[:6]
+    replacement='/* profile-data:begin */'+json.dumps(profile,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'/* profile-data:end */'
+    path.write_text(re.sub(marker,lambda _:replacement,original,flags=re.S),encoding='utf-8')
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--refresh',action='store_true');args=parser.parse_args()
     data=refresh() if args.refresh else json.loads(DATA.read_text()); state=generate(data,dt.datetime.now(dt.timezone.utc).date() if args.refresh else None);DATA.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n');(ROOT/'FEATURES.md').write_text(snippet(data));
@@ -229,4 +267,5 @@ if __name__=='__main__':
             updated=re.sub(r'<!-- diff:begin -->.*?<!-- diff:end -->',lambda _: '<!-- diff:begin -->\n'+site_snippet(data,True)+'<!-- diff:end -->',updated,flags=re.S)
         if n>1:raise ValueError('Duplicate living feature markers')
         if n:readme.write_text(updated,encoding='utf-8')
+    update_profile_html(data)
     (ROOT/'data/living-state.json').write_text(json.dumps(state,indent=2));print('Generated public features:',state['season'],state['recent'],'recent commits')

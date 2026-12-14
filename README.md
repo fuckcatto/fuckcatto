@@ -2,11 +2,11 @@
 
 ### Currently building
 
-<a href="https://github.com/fuckcatto/nothing"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/nothing-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/nothing-light.svg"><img src="assets/portfolio/nothing-dark.svg" alt="nothing. — Make it something." width="100%"></picture></a>
+<a href="PROJECTS.md#nothing"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/nothing-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/nothing-light.svg"><img src="assets/portfolio/nothing-dark.svg" alt="nothing. — Make it something." width="100%"></picture></a>
 
-<p align="center"><a href="https://github.com/fuckcatto/resona"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/resona-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/resona-light.svg"><img src="assets/portfolio/resona-dark.svg" alt="Resona" width="49%"></picture></a> <a href="https://github.com/fuckcatto/Frame-ascii"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/frame-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/frame-light.svg"><img src="assets/portfolio/frame-dark.svg" alt="frame/" width="49%"></picture></a></p>
+<p align="center"><a href="PROJECTS.md#resona"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/resona-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/resona-light.svg"><img src="assets/portfolio/resona-dark.svg" alt="Resona" width="49%"></picture></a> <a href="PROJECTS.md#frame-ascii"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/frame-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/frame-light.svg"><img src="assets/portfolio/frame-dark.svg" alt="frame/" width="49%"></picture></a></p>
 
-<p align="center"><a href="https://github.com/fuckcatto/nothing/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/living/release-nothing-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/living/release-nothing-light.svg"><img src="assets/living/release-nothing-dark.svg" alt="Nothing. release status" width="32%"></picture></a> <a href="https://github.com/fuckcatto/resona/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/living/release-resona-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/living/release-resona-light.svg"><img src="assets/living/release-resona-dark.svg" alt="Resona release status" width="32%"></picture></a> <a href="https://github.com/fuckcatto/Frame-ascii/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/living/release-Frame-ascii-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/living/release-Frame-ascii-light.svg"><img src="assets/living/release-Frame-ascii-dark.svg" alt="Frame/ release status" width="32%"></picture></a></p>
+<p align="center"><a href="PROJECTS.md#nothing"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/living/release-nothing-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/living/release-nothing-light.svg"><img src="assets/living/release-nothing-dark.svg" alt="Nothing. release status" width="32%"></picture></a> <a href="PROJECTS.md#resona"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/living/release-resona-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/living/release-resona-light.svg"><img src="assets/living/release-resona-dark.svg" alt="Resona release status" width="32%"></picture></a> <a href="PROJECTS.md#frame-ascii"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/living/release-Frame-ascii-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/living/release-Frame-ascii-light.svg"><img src="assets/living/release-Frame-ascii-dark.svg" alt="Frame/ release status" width="32%"></picture></a></p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/extra/project-insights-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/extra/project-insights-light.svg"><img src="assets/extra/project-insights-dark.svg" alt="Project X-ray and development replay" width="100%"></picture>
 
@@ -32,13 +32,22 @@
 
 <p align="center"><a href="https://open.spotify.com/artist/2jl4qd6UbzeCmImT4nWbtA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/artist-0-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/artist-0-light.png"><img src="assets/portfolio/artist-0-dark.png" alt="Nettspend" width="32%"></picture></a> <a href="https://open.spotify.com/artist/0uj6QiPsPfK8ywLC7uwBE1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/artist-1-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/artist-1-light.png"><img src="assets/portfolio/artist-1-dark.png" alt="OsamaSon" width="32%"></picture></a> <a href="https://open.spotify.com/artist/0qc4BFxcwRFZfevTck4fOi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/artist-2-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/artist-2-light.png"><img src="assets/portfolio/artist-2-dark.png" alt="fakemink" width="32%"></picture></a></p>
 
-<p align="center"><a href="https://github.com/fuckcatto?tab=repositories">All repositories ↗</a> · <a href="https://open.spotify.com/user/31elix3svv4vohmikr6ipavnfq4y">Spotify ↗</a></p>
+<p align="center"><a href="PROJECTS.md">All repositories ↗</a> · <a href="https://open.spotify.com/user/31elix3svv4vohmikr6ipavnfq4y">Spotify ↗</a></p>
+
+<p align="center"><a href="https://open.spotify.com/artist/2jl4qd6UbzeCmImT4nWbtA">Nettspend</a> · <a href="https://open.spotify.com/artist/0uj6QiPsPfK8ywLC7uwBE1">OsamaSon</a> · <a href="https://open.spotify.com/artist/0qc4BFxcwRFZfevTck4fOi">fakemink</a></p>
+
 
 <details>
-<summary>◇</summary>
+<summary>👔 Professional overview</summary>
 
-<img src="assets/extra/retro.svg" width="100%" alt="CATTO SYSTEM alternate profile artwork">
+### catto. — Developer
 
-[Nothing.](https://github.com/fuckcatto/nothing) · [Resona](https://github.com/fuckcatto/resona) · [Frame/](https://github.com/fuckcatto/Frame-ascii)
+- [nothing.](PROJECTS.md#nothing) — Extensions and application modifications.
+- [Resona](PROJECTS.md#resona) — Audio conversion tools for Roblox.
+- [frame/](PROJECTS.md#frame-ascii) — ASCII visual tools.
+
+[All projects](PROJECTS.md)
+
+The GitHub README supports this inline overview; the interactive profile supports a full local mode switch when GitHub Pages is enabled.
 
 </details>

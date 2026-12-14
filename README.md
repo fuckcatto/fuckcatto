@@ -30,38 +30,36 @@
 
 <br>
 
-<p align="center"><img src="assets/swatch-graphite.svg" alt="graphite" width="19%"> <img src="assets/swatch-cherry.svg" alt="cherry" width="19%"> <img src="assets/swatch-cobalt.svg" alt="cobalt" width="19%"> <img src="assets/swatch-terminal.svg" alt="terminal" width="19%"> <img src="assets/swatch-paper.svg" alt="paper" width="19%"></p>
-
 <details>
-<summary>graphite</summary>
+<summary><img src="assets/swatch-graphite.svg" alt="graphite theme" width="172"></summary>
 
 <img src="assets/palette-graphite.svg" width="100%" alt="graphite artwork theme">
 
 </details>
 
 <details>
-<summary>cherry</summary>
+<summary><img src="assets/swatch-cherry.svg" alt="cherry theme" width="172"></summary>
 
 <img src="assets/palette-cherry.svg" width="100%" alt="cherry artwork theme">
 
 </details>
 
 <details>
-<summary>cobalt</summary>
+<summary><img src="assets/swatch-cobalt.svg" alt="cobalt theme" width="172"></summary>
 
 <img src="assets/palette-cobalt.svg" width="100%" alt="cobalt artwork theme">
 
 </details>
 
 <details>
-<summary>terminal</summary>
+<summary><img src="assets/swatch-terminal.svg" alt="terminal theme" width="172"></summary>
 
 <img src="assets/palette-terminal.svg" width="100%" alt="terminal artwork theme">
 
 </details>
 
 <details>
-<summary>paper</summary>
+<summary><img src="assets/swatch-paper.svg" alt="paper theme" width="172"></summary>
 
 <img src="assets/palette-paper.svg" width="100%" alt="paper artwork theme">
 

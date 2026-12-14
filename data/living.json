@@ -1,0 +1,62 @@
+{
+  "as_of": "2026-12-13",
+  "public_repositories": 12,
+  "counts": {
+    "2026-11-13": 16,
+    "2026-11-20": 9,
+    "2026-11-22": 47,
+    "2026-11-23": 62,
+    "2026-11-24": 28,
+    "2026-11-25": 5,
+    "2026-11-26": 6,
+    "2026-11-27": 4,
+    "2026-11-30": 19,
+    "2026-12-01": 36,
+    "2026-12-08": 17,
+    "2026-12-09": 31,
+    "2026-12-13": 2
+  },
+  "languages": {
+    "HTML": 3,
+    "JavaScript": 3,
+    "TypeScript": 1,
+    "C#": 1
+  },
+  "releases": {
+    "nothing": {
+      "label": "No published release",
+      "url": "https://github.com/fuckcatto/nothing/releases"
+    },
+    "resona": {
+      "label": "No published release",
+      "url": "https://github.com/fuckcatto/resona/releases"
+    },
+    "Frame-ascii": {
+      "label": "No published release",
+      "url": "https://github.com/fuckcatto/Frame-ascii/releases"
+    }
+  },
+  "changes": [
+    {
+      "repo": "resona",
+      "title": "Resona",
+      "date": "2026-12-13",
+      "sha": "7462f9ed8396b13919460bbf1744762eb04ae87e",
+      "message": "Build Resona home and converter with private local reconstruction source"
+    },
+    {
+      "repo": "Frame-ascii",
+      "title": "frame/",
+      "date": "2026-11-24",
+      "sha": "32bb6a872ecf7a39a09a8574c8c24930282e55e5",
+      "message": "Document Studio IV and browser smoke-test procedure"
+    },
+    {
+      "repo": "Frame-ascii",
+      "title": "frame/",
+      "date": "2026-11-24",
+      "sha": "6287c5fbd70e275196d34bff3025aa307cbb4d43",
+      "message": "Add repeatable Chromium smoke test for sample, history, exports and mobile layout"
+    }
+  ]
+}

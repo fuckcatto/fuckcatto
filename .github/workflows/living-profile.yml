@@ -1,0 +1,36 @@
+name: Refresh living profile artwork
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 13 * * *'
+  push:
+    paths:
+      - data/release-dates.json
+      - scripts/living.py
+      - .github/workflows/living-profile.yml
+permissions:
+  contents: write
+concurrency:
+  group: profile-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate public profile features
+        env:
+          CATTO_CELEBRATION_DAY: ${{ secrets.CATTO_CELEBRATION_DAY }}
+        run: |
+          python3 -m py_compile scripts/living.py
+          python3 scripts/living.py --refresh
+      - name: Publish changed assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/living data/living.json data/living-state.json FEATURES.md
+          if [ -f README.md ]; then git add README.md; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh living profile artwork'
+          git pull --rebase
+          git push

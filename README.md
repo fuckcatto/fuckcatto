@@ -32,22 +32,4 @@
 
 <p align="center"><a href="https://open.spotify.com/artist/2jl4qd6UbzeCmImT4nWbtA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/artist-0-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/artist-0-light.png"><img src="assets/portfolio/artist-0-dark.png" alt="Nettspend" width="32%"></picture></a> <a href="https://open.spotify.com/artist/0uj6QiPsPfK8ywLC7uwBE1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/artist-1-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/artist-1-light.png"><img src="assets/portfolio/artist-1-dark.png" alt="OsamaSon" width="32%"></picture></a> <a href="https://open.spotify.com/artist/0qc4BFxcwRFZfevTck4fOi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/artist-2-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/artist-2-light.png"><img src="assets/portfolio/artist-2-dark.png" alt="fakemink" width="32%"></picture></a></p>
 
-<p align="center"><a href="PROJECTS.md">All repositories ↗</a> · <a href="https://open.spotify.com/user/31elix3svv4vohmikr6ipavnfq4y">Spotify ↗</a></p>
-
-<p align="center"><a href="https://open.spotify.com/artist/2jl4qd6UbzeCmImT4nWbtA">Nettspend</a> · <a href="https://open.spotify.com/artist/0uj6QiPsPfK8ywLC7uwBE1">OsamaSon</a> · <a href="https://open.spotify.com/artist/0qc4BFxcwRFZfevTck4fOi">fakemink</a></p>
-
-
-<details>
-<summary>👔 Professional overview</summary>
-
-### catto. — Developer
-
-- [nothing.](PROJECTS.md#nothing) — Extensions and application modifications.
-- [Resona](PROJECTS.md#resona) — Audio conversion tools for Roblox.
-- [frame/](PROJECTS.md#frame-ascii) — ASCII visual tools.
-
-[All projects](PROJECTS.md)
-
-The GitHub README supports this inline overview; the interactive profile supports a full local mode switch when GitHub Pages is enabled.
-
-</details>
+<p align="center"><a href="PROJECTS.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/link-repos-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/link-repos-light.svg"><img src="assets/portfolio/link-repos-dark.svg" alt="All repositories" width="48%"></picture></a> <a href="https://open.spotify.com/user/31elix3svv4vohmikr6ipavnfq4y"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/link-spotify-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/link-spotify-light.svg"><img src="assets/portfolio/link-spotify-dark.svg" alt="Spotify" width="48%"></picture></a></p>

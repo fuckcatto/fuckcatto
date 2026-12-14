@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "public_repositories": 11,
   "projects": [
     {
@@ -1197,13 +1197,13 @@
   ],
   "languages": {
     "HTML": 3,
-    "JavaScript": 2,
     "TypeScript": 1,
+    "JavaScript": 2,
     "C#": 1
   },
   "stars": 0,
   "forks": 0,
-  "calendar": null,
+  "language_basis": "Primary languages of selected public repositories",
   "artists": [
     {
       "name": "Nettspend",
@@ -1223,6 +1223,5 @@
       "color": "#d98d85",
       "index": "03"
     }
-  ],
-  "language_basis": "Primary languages of selected public repositories"
+  ]
 }

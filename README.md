@@ -1,6 +1,20 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/index-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/index-light.svg"><img src="assets/index-dark.svg" alt="catto. / personal index" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact-header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/compact-header-light.svg"><img src="assets/compact-header-dark.svg" alt="catto — developer" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg"><img src="assets/telemetry-dark.svg" alt="Public repo sample: 11 repositories, 280 observed commits across 12 active days" width="100%"></picture>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stat-repos-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stat-repos-light.svg"><img src="assets/stat-repos-dark.svg" alt="Public repositories: 11" width="24%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stat-commits-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stat-commits-light.svg"><img src="assets/stat-commits-dark.svg" alt="Observed commits: 280" width="24%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stat-days-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stat-days-light.svg"><img src="assets/stat-days-dark.svg" alt="Active sample days: 12" width="24%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stat-stars-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stat-stars-light.svg"><img src="assets/stat-stars-dark.svg" alt="Stars · sampled repos: 0" width="24%"></picture></p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/compact-activity-light.svg"><img src="assets/compact-activity-dark.svg" alt="Sampled public repository commit activity over twelve weeks" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact-languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/compact-languages-light.svg"><img src="assets/compact-languages-dark.svg" alt="Primary languages by selected repository" width="49%"></picture></p>
+
+### Projects
+
+<p align="center"><a href="https://github.com/fuckcatto/Frame-ascii"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact-work-frame-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/compact-work-frame-light.svg"><img src="assets/compact-work-frame-dark.svg" alt="frame/" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/softreset"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact-work-softreset-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/compact-work-softreset-light.svg"><img src="assets/compact-work-softreset-dark.svg" alt="softreset" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/Soundmap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact-work-quietmap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/compact-work-quietmap-light.svg"><img src="assets/compact-work-quietmap-dark.svg" alt="Quietmap" width="32.5%"></picture></a></p>
+
+<a href="https://github.com/fuckcatto?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact-all-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/compact-all-light.svg"><img src="assets/compact-all-dark.svg" alt="All repositories" width="100%"></picture></a>
+
+### Music
+
+<p align="center"><a href="https://open.spotify.com/artist/2jl4qd6UbzeCmImT4nWbtA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact-artist-01-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/compact-artist-01-light.svg"><img src="assets/compact-artist-01-dark.svg" alt="Nettspend" width="32.5%"></picture></a> <a href="https://open.spotify.com/artist/0qc4BFxcwRFZfevTck4fOi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact-artist-02-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/compact-artist-02-light.svg"><img src="assets/compact-artist-02-dark.svg" alt="fakemink" width="32.5%"></picture></a> <a href="https://open.spotify.com/artist/0uj6QiPsPfK8ywLC7uwBE1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact-artist-03-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/compact-artist-03-light.svg"><img src="assets/compact-artist-03-dark.svg" alt="OsamaSon" width="32.5%"></picture></a></p>
+
+<a href="https://open.spotify.com/user/31elix3svv4vohmikr6ipavnfq4y"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/compact-spotify-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/compact-spotify-light.svg"><img src="assets/compact-spotify-dark.svg" alt="Spotify profile" width="100%"></picture></a>
 
 <details>
 <summary><b>Commit terrain</b> · 3D view</summary>
@@ -8,20 +22,6 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/terrain-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/terrain-light.svg"><img src="assets/terrain-dark.svg" alt="Isometric visualization of observed public repository commits" width="100%"></picture>
 
 </details>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/metrics-light.svg"><img src="assets/metrics-dark.svg" alt="Primary languages of selected public repositories and star and fork totals" width="100%"></picture>
-
-### Work
-
-<p align="center"><a href="https://github.com/fuckcatto/Frame-ascii"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-frame-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-frame-light.svg"><img src="assets/work-frame-dark.svg" alt="frame/" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/softreset"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-softreset-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-softreset-light.svg"><img src="assets/work-softreset-dark.svg" alt="softreset" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/Soundmap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-quietmap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/work-quietmap-light.svg"><img src="assets/work-quietmap-dark.svg" alt="Quietmap" width="32.5%"></picture></a></p>
-
-<a href="https://github.com/fuckcatto?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repos-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repos-light.svg"><img src="assets/repos-dark.svg" alt="View all repositories" width="100%"></picture></a>
-
-### Music
-
-<p align="center"><a href="https://open.spotify.com/artist/2jl4qd6UbzeCmImT4nWbtA"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/artist-01-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/artist-01-light.svg"><img src="assets/artist-01-dark.svg" alt="Nettspend on Spotify" width="32.5%"></picture></a> <a href="https://open.spotify.com/artist/0qc4BFxcwRFZfevTck4fOi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/artist-02-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/artist-02-light.svg"><img src="assets/artist-02-dark.svg" alt="fakemink on Spotify" width="32.5%"></picture></a> <a href="https://open.spotify.com/artist/0uj6QiPsPfK8ywLC7uwBE1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/artist-03-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/artist-03-light.svg"><img src="assets/artist-03-dark.svg" alt="OsamaSon on Spotify" width="32.5%"></picture></a></p>
-
-<a href="https://open.spotify.com/user/31elix3svv4vohmikr6ipavnfq4y"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/spotify-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/spotify-light.svg"><img src="assets/spotify-dark.svg" alt="My Spotify profile" width="100%"></picture></a>
 
 <details>
 <summary><b>Appearance</b></summary>

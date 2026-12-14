@@ -51,8 +51,8 @@ langs=collections.Counter(p['language'] for p in projects if p['language'])
 stars=sum(p['stars'] for p in projects); forks=sum(p['forks'] for p in projects)
 total=sum(counts.values()); active=len(counts)
 themes={
-'dark':('#0d1117','#10151c','#303844','#e7edf5','#a1aab7','#667384','#acc7ee','#202a36',['#324963','#526e92','#83a5d0','#d4e5fc'],['#acc7ee','#d9b391','#93ab94','#af9ecb']),
-'light':('#ffffff','#f5f7fa','#cbd3df','#1c2634','#4b5a6c','#6a7787','#315f9c','#dce3ec',['#afc7e4','#7ca1cf','#4d7cb7','#254b83'],['#315f9c','#a36737','#497c57','#77569c'])}
+'dark':('#090909','#111111','#242424','#ededed','#999999','#777777','#4b9b59','#202420',['#17351e','#22542d','#387a43','#65ab69'],['#d28b67','#d9c16a','#75a3cf','#a0bb85']),
+'light':('#ffffff','#f6f6f6','#dedede','#222222','#646464','#777777','#377b42','#e4e9e4',['#c0e0c2','#8fc593','#5b9e61','#31743a'],['#b35d35','#a78d35','#487cab','#64844a'])}
 def t(x,y,s,z,c,w=400,extra='',mono=False):
     font='Consolas,Menlo,monospace' if mono else 'Arial,Helvetica,sans-serif'
     return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{z}" font-weight="{w}" fill="{c}" {extra}>{escape(str(s))}</text>'
@@ -107,6 +107,40 @@ for theme,(bg,panel,edge,fg,sub,mut,accent,zero,heat,colors) in themes.items():
     if not entries:b+=m(20,72,'No primary languages reported',11,sub)
     b+=t(636,85,stars,32,fg,750)+m(638,104,'STARS',10,sub)+t(760,85,forks,32,fg,750)+m(762,104,'FORKS',10,sub)+m(638,137,f'{len(projects)} SELECTED PUBLIC REPOS',9,mut)
     write(f'metrics-{theme}.svg',900,162,b)
+    # Separate compact cards; no common enclosing dashboard.
+    def card(w,h):
+        return f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="6" fill="{panel}" stroke="{edge}"/>'
+    stats=[
+        ('repos',len(public),'Public repositories','M3 3h11v13H3zM6 6h5M6 9h5'),
+        ('commits',total,'Observed commits','M2 8h4m6 0h4M9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8'),
+        ('days',active,'Active sample days','M2 9h3l2-5 3 10 2-5h4'),
+        ('stars',stars,'Stars · sampled repos','M9 2l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z')]
+    for key,n,label,path in stats:
+        b=card(218,78)+f'<g transform="translate(13 12)" fill="none" stroke="{sub}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="{path}"/></g>'+t(39,25,label,11,sub,500)+t(14,62,n,29,fg,700)
+        write(f'stat-{key}-{theme}.svg',218,78,b)
+    b=card(444,166)+t(14,23,'Activity',15,fg,650)+t(429,23,'12 weeks',11,sub,400,'text-anchor="end"')
+    for w in range(12):
+        if w%3==0:b+=t(44+w*30,42,date_at(w*7)[5:],9,sub)
+        for day in range(7):
+            date=date_at(w*7+day); n=counts.get(date,0)
+            b+=f'<rect x="{44+w*30}" y="{49+day*12}" width="27" height="9" rx="1.5" fill="{pv(n)}"><title>{date}: {n} observed commits</title></rect>'
+    for i,label in [(0,'M'),(2,'W'),(4,'F'),(6,'S')]:b+=t(18,57+i*12,label,10,sub)
+    b+=t(14,151,'Sampled repository commits',10,sub)+t(321,151,'Less',9,sub)
+    for i,c in enumerate([zero]+heat):b+=f'<rect x="{348+i*12}" y="143" width="9" height="9" rx="1" fill="{c}"/>'
+    b+=t(432,151,'More',9,sub,400,'text-anchor="end"')
+    write(f'compact-activity-{theme}.svg',444,166,b)
+    b=card(444,166)+t(14,23,'Languages',15,fg,650)+t(430,23,'By repository',11,sub,400,'text-anchor="end"')
+    entries=langs.most_common(4)
+    if len(langs)>4: entries=langs.most_common(3)+[('Other',sum(langs.values())-sum(n for _,n in langs.most_common(3)))]
+    x=15; den=max(1,sum(langs.values()))
+    for i,(label,n) in enumerate(entries):
+        width=414*n/den
+        b+=f'<rect x="{x:.2f}" y="42" width="{max(0,width-3):.2f}" height="11" rx="2" fill="{colors[i]}"/>'
+        x+=width;y=76+i*22
+        b+=f'<circle cx="20" cy="{y-4}" r="4" fill="{colors[i]}"/>'+t(32,y,label,12,fg,500)+t(429,y,f'{n} repos',11,sub,400,'text-anchor="end"')
+    if not entries:b+=t(14,80,'No primary languages reported',12,sub)
+    write(f'compact-languages-{theme}.svg',444,166,b)
+
 snapshot={'as_of':today.isoformat(),'public_repositories':len(public),'projects':projects,'languages':dict(langs),'stars':stars,'forks':forks,'language_basis':'Primary languages of selected public repositories','artists':cfg['artists']}
 (ROOT/'data/metrics.json').write_text(json.dumps(snapshot,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 for path in (ROOT/'assets').glob('*.svg'):ET.parse(path)

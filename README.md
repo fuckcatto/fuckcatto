@@ -72,6 +72,32 @@
 </details>
 
 <details>
+<summary><b>Render lab</b></summary>
+
+<details>
+<summary>Halftone</summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-halftone-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/lab-halftone-light.svg"><img src="assets/lab-halftone-dark.svg" alt="Halftone rendering of the GitHub mark" width="100%"></picture>
+
+</details>
+
+<details>
+<summary>Scanline</summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-scanline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/lab-scanline-light.svg"><img src="assets/lab-scanline-dark.svg" alt="Scanline rendering of the GitHub mark" width="100%"></picture>
+
+</details>
+
+<details>
+<summary>Outline</summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/lab-outline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/lab-outline-light.svg"><img src="assets/lab-outline-dark.svg" alt="Outline rendering of the GitHub mark" width="100%"></picture>
+
+</details>
+
+</details>
+
+<details>
 <summary>···</summary>
 
 <br>

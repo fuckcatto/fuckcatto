@@ -1,7 +1,19 @@
 {
   "owner": "fuckcatto",
-  "repo": "fuckcatto",
-  "guestbook": 1,
+  "artists": [
+    {
+      "name": "Nettspend",
+      "url": "https://open.spotify.com/search/Nettspend"
+    },
+    {
+      "name": "fakemink",
+      "url": "https://open.spotify.com/search/fakemink"
+    },
+    {
+      "name": "OsamaSon",
+      "url": "https://open.spotify.com/search/OsamaSon"
+    }
+  ],
   "projects": [
     {
       "repo": "Frame-ascii",
@@ -15,10 +27,5 @@
       "repo": "Soundmap",
       "title": "Quietmap"
     }
-  ],
-  "artists": [
-    "Nettspend",
-    "fakemink",
-    "OsamaSon"
   ]
 }

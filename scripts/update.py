@@ -1,101 +1,74 @@
-"""Generate public profile cards. No comment bodies, usernames or private data."""
-import os,json,re,urllib.request,urllib.parse
+"""Refresh public commit cards and optional weekly music picks. No guestbook or visitor tracking."""
+import json,os,re,urllib.request,urllib.parse
 from pathlib import Path
+from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
-from xml.etree import ElementTree
 ROOT=Path(__file__).resolve().parents[1]
-config=json.loads((ROOT/'config.json').read_text())
-snap=json.loads((ROOT/'data/snapshot.json').read_text())
-def fetch(url, github=False):
+cfg=json.loads((ROOT/'config.json').read_text())
+owner=cfg['owner']
+def fetch(url):
     headers={'User-Agent':'catto-profile','Accept':'application/json'}
-    if github and os.getenv('GH_TOKEN'):
+    if url.startswith('https://api.github.com/') and os.getenv('GH_TOKEN'):
         headers['Authorization']='Bearer '+os.environ['GH_TOKEN']
-    req=urllib.request.Request(url,headers=headers)
-    with urllib.request.urlopen(req,timeout=20) as r: return json.load(r)
-def gh(path): return fetch('https://api.github.com/'+path,True)
-owner=config['owner']
-for h in snap['projects']:
-    repo=h['repo']
-    result=gh(f'repos/{owner}/{repo}/commits?per_page=12')
-    h['commits']=[{'sha':c['sha'],'date':c['commit']['committer']['date'][:10],'message':c['commit']['message'].splitlines()[0][:200]} for c in result if re.fullmatch('[a-f0-9]{40}',c['sha'])]
-    if not h['commits']: raise ValueError('Empty commit result')
-issue=gh(f"repos/{owner}/{config['repo']}/issues/{config['guestbook']}")
-snap['guestbook']={'comments':int(issue['comments']),'reactions':{k:int(issue.get('reactions',{}).get(k,0)) for k in ['+1','heart','rocket']}}
-# Optional explicit opt-in: seven-day artist rankings only, not a live activity feed.
-user=os.environ.get('LASTFM_USERNAME','').strip()
-key=os.environ.get('LASTFM_API_KEY','').strip()
-if user and key:
-    try:
-        params=urllib.parse.urlencode({'method':'user.gettopartists','user':user,'api_key':key,'format':'json','period':'7day','limit':'3'})
-        result=fetch('https://ws.audioscrobbler.com/2.0/?'+params)
-        snap['music']=[str(a['name'])[:60] for a in result['topartists']['artist']][:3]
-    except Exception:
-        print('Music data unavailable; keeping curated picks.')
-        snap['music']=None
-else:
-    snap['music']=None
-def mono(x,y,s,z,c,extra=''):
-    return f'<text x="{x}" y="{y}" font-family="Consolas,Menlo,monospace" font-size="{z}" fill="{c}" {extra}>{escape(str(s))}</text>'
-def txt(x,y,s,z,c,w=700):
-    return f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" font-size="{z}" fill="{c}" font-weight="{w}">{escape(str(s))}</text>'
-def start(w,h,bg,line):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><style>@media(prefers-reduced-motion:reduce){{.motion{{display:none}}}}</style><rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="13" fill="{bg}" stroke="{line}"/><path d="M1 31H{w-1}" stroke="{line}"/>'
-def write(name,s):
-    s+='</svg>'
-    ElementTree.fromstring(s)
-    (ROOT/'assets'/name).write_text(s,encoding='utf-8')
-g=snap['guestbook']; r=g['reactions']; total=sum(r.values())
-# Community chooses one shared mascot state through native reactions.
-mode=max(r,key=r.get) if total else None
-state={'+1':'WAVING','heart':'HEART MODE','rocket':'LAUNCH MODE',None:'IDLE'}[mode]
-for theme,bg,panel,ink,mut,line,accent,shade,cat,eye in [
-    ('dark','#0d1117','#151b23','#f0f6fc','#9198a1','#30363d','#f0f6fc','#151b23','#f0f6fc','#0d1117'),
-    ('light','#ffffff','#f6f8fa','#1f2328','#59636e','#d1d9e0','#1f2328','#f6f8fa','#1f2328','#ffffff')]:
-    a=start(900,180,bg,line)+mono(20,20,'PUBLIC CODE / LAST 12 COMMITS',11,ink)+mono(880,20,'LATEST →',10,mut,'text-anchor="end"')
-    for i,h in enumerate(snap['projects']):
-        y=59+i*40
-        a+=txt(20,y+5,h['title'],17,ink)+f'<path d="M180 {y}H638" stroke="{line}"/>'
+    with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=20) as r: return json.load(r)
+data=[]
+for p in cfg['projects']:
+    result=fetch(f'https://api.github.com/repos/{owner}/{p["repo"]}/commits?per_page=12')
+    commits=[{'sha':c['sha'],'date':c['commit']['committer']['date'][:10],'message':c['commit']['message'].splitlines()[0][:200]} for c in result if re.fullmatch('[a-f0-9]{40}',c['sha'])]
+    if not commits: raise ValueError('Empty commit history')
+    data.append(dict(p,commits=commits))
+colors={'dark':('#0d1117','#161b22','#30363d','#f0f3f6','#9198a1'),'light':('#ffffff','#f6f8fa','#d0d7de','#20242a','#59636e')}
+def mono(x,y,s,z,c,extra=''): return f'<text x="{x}" y="{y}" fill="{c}" font-size="{z}" font-family="Consolas,monospace" {extra}>{escape(str(s))}</text>'
+def txt(x,y,s,z,c,w=400): return f'<text x="{x}" y="{y}" fill="{c}" font-size="{z}" font-weight="{w}" font-family="Arial,Helvetica,sans-serif">{escape(str(s))}</text>'
+def panel(w,h,surface,border,r=10): return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="{r}" fill="{surface}" stroke="{border}"/>'
+def write(name,content):
+    ET.fromstring(content)
+    (ROOT/'assets'/name).write_text(content,encoding='utf-8')
+def pic(stem,alt,width='32.5%'):
+    a=escape(alt,{'\"':'&quot;'})
+    return f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{stem}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/{stem}-light.svg"><img src="assets/{stem}-dark.svg" alt="{a}" width="{width}"></picture>'
+def linked(url,body):
+    safe=escape(url,{'"':'&quot;'})
+    return f'<a href="{safe}">{body}</a>'
+def row(items): return '<p align="center">'+' '.join(items)+'</p>'
+for theme,(bg,surface,border,fg,sub) in colors.items():
+    a=panel(900,166,surface,border)+mono(17,24,'RECENT CODE / SELECTED PUBLIC REPOSITORIES',11,sub)
+    for i,h in enumerate(data):
+        y=55+i*39
+        a+=txt(18,y+5,h['title'],15,fg,650)+f'<path d="M170 {y}H588" stroke="{border}"/>'
         for j,c in enumerate(reversed(h['commits'])):
-            x=182+j*41
-            fill=accent if j==len(h['commits'])-1 else mut
-            a+=f'<rect x="{x}" y="{y-5}" width="10" height="10" rx="2" fill="{fill}"/>'
-        a+=mono(665,y+4,h['commits'][0]['sha'][:7],11,accent)+mono(879,y+4,h['commits'][0]['date'],11,mut,'text-anchor="end"')
-    write(f'activity-{theme}.svg',a)
-    # Preserve original mascot artwork and change its community animation.
-    path=ROOT/'assets'/f'guest-{theme}.svg'
-    original=path.read_text(encoding='utf-8')
-    # A stable template is stored separately; regeneration is deterministic.
-    template=(ROOT/'templates'/f'guest-{theme}.svg').read_text(encoding='utf-8')
-    guest=template.replace('0 NOTES',f"{g['comments']} NOTES").replace('0 REACTIONS',f'{total} REACTIONS').replace('REACT TO CHANGE CATTO',state+' / REACT TO CHANGE')
-    effect=''
-    if mode=='heart':
-        effect=f'<g fill="{accent}"><path d="M-9-2Q-9-12 0-6Q9-12 9-2L0 8Z"/><animateMotion path="M725 63 L749 40 L767 36" dur="2s" repeatCount="indefinite"/></g>'
-    elif mode=='rocket':
-        effect=f'<g fill="{accent}"><path d="M-5 7L0-8L5 7L0 3Z"/><animateMotion path="M745 100 L764 60 L786 38" dur="2s" repeatCount="indefinite"/></g>'
-    elif mode=='+1':
-        effect=f'<g stroke="{accent}" stroke-width="2" fill="none"><path d="M0-8L7 0L0 8M8-8L15 0L8 8"><animate attributeName="opacity" values=".1;1;.1" dur="1.6s" repeatCount="indefinite"/></path></g>'
-        effect=f'<g transform="translate(749 61)">{effect}</g>'
-    guest=guest.replace('</svg>',f'<g class="motion">{effect}</g></svg>')
-    ElementTree.fromstring(guest); path.write_text(guest,encoding='utf-8')
-    music=(ROOT/'templates'/f'music-{theme}.svg').read_text(encoding='utf-8')
-    if snap['music']:
-        music=music.replace('MUSIC / CURATED ARTISTS','MUSIC / WEEKLY TOP ARTISTS').replace('NOT LIVE PLAYBACK','7-DAY RANKING / OPT-IN')
-        for old,new in zip(config['artists'],snap['music']):
-            music=music.replace('>'+escape(old)+'<','>'+escape(new[:20])+'<')
-    ElementTree.fromstring(music)
-    (ROOT/'assets'/f'music-{theme}.svg').write_text(music,encoding='utf-8')
-latest=' · '.join(f"[{h['title']} · {h['commits'][0]['sha'][:7]}](https://github.com/{owner}/{h['repo']}/commit/{h['commits'][0]['sha']})" for h in snap['projects'])
-def replace(path,tag,body):
-    text=path.read_text(encoding='utf-8')
-    text,n=re.subn(r'<!-- '+tag+r':begin -->.*?<!-- '+tag+r':end -->',lambda m:f'<!-- {tag}:begin -->\n{body}\n<!-- {tag}:end -->',text,flags=re.S)
-    if n!=1: raise ValueError('Missing or duplicate marker: '+tag)
-    path.write_text(text,encoding='utf-8')
-replace(ROOT/'README.md','latest','<sub>'+latest+'</sub>')
-# Only names are included. HTML escaping prevents injection by remote artist strings.
-music_note='<sub>Curated picks, not a live listening history.</sub>'
-if snap['music']:
-    music_note='<sub>Optional weekly music ranking: '+' · '.join(escape(a) for a in snap['music'])+'. No live playback or timestamps.</sub>'
-for filename in ['README.md','music.md']:
-    replace(ROOT/filename,'music',music_note)
-(ROOT/'data/snapshot.json').write_text(json.dumps(snap,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-for path in (ROOT/'assets').glob('*.svg'): ElementTree.parse(path)
+            x=173+j*37; last=j==len(h['commits'])-1
+            a+=f'<circle cx="{x}" cy="{y}" r="{5 if last else 3.5}" fill="{fg if last else sub}"/>'
+        a+=mono(625,y+4,h['commits'][0]['sha'][:7],12,fg)+mono(880,y+4,h['commits'][0]['date'],11,sub,'text-anchor="end"')
+        revision=panel(288,50,surface,border,8)+txt(13,21,h['title'],12,fg,700)+mono(13,37,h['commits'][0]['sha'][:7],11,sub)+f'<path d="M258 25l9-9m-8 0h8v8" fill="none" stroke="{sub}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        write(f"revision-{h['repo']}-{theme}.svg",revision+'</svg>')
+    write(f'activity-{theme}.svg',a+'</svg>')
+# Last.fm is optional, deliberately aggregated to a weekly ranking rather than real-time listening.
+artists=cfg['artists']; connected=False
+u=os.getenv('LASTFM_USERNAME','').strip(); k=os.getenv('LASTFM_API_KEY','').strip()
+if u and k:
+    try:
+        args=urllib.parse.urlencode({'method':'user.gettopartists','user':u,'api_key':k,'format':'json','period':'7day','limit':'3'})
+        result=fetch('https://ws.audioscrobbler.com/2.0/?'+args)
+        names=[str(x['name'])[:100] for x in result['topartists']['artist']][:3]
+        if len(names)==3 and all(names):
+            artists=[{'name':n,'url':'https://open.spotify.com/search/'+urllib.parse.quote(n,safe='')} for n in names]
+            connected=True
+    except Exception:
+        print('Music unavailable; using curated artists.')
+for i,a in enumerate(artists):
+    for theme in colors:
+        template=(ROOT/'templates'/f'music-{i}-{theme}.svg').read_text(encoding='utf-8')
+        if connected:
+            template=template.replace('>'+escape(cfg['artists'][i]['name'])+'<','>'+escape(a['name'][:15])+'<').replace('SPOTIFY ↗','WEEKLY TOP ↗')
+        write(f'music-{i}-{theme}.svg',template)
+path=ROOT/'README.md'; readme=path.read_text(encoding='utf-8')
+def replace(tag,body):
+    global readme
+    readme,n=re.subn(r'<!-- '+tag+r':begin -->.*?<!-- '+tag+r':end -->',lambda m:f'<!-- {tag}:begin -->\n{body}\n<!-- {tag}:end -->',readme,flags=re.S)
+    if n!=1: raise ValueError('Invalid marker '+tag)
+replace('music',row([linked(a['url'],pic(f'music-{i}',a['name']+' on Spotify')) for i,a in enumerate(artists)]))
+replace('revisions',row([linked(f'https://github.com/{owner}/{h["repo"]}/commit/{h["commits"][0]["sha"]}',pic('revision-'+h['repo'],h['title']+' latest commit')) for h in data]))
+path.write_text(readme,encoding='utf-8')
+(ROOT/'data/snapshot.json').write_text(json.dumps({'projects':data,'music':[a['name'] for a in artists] if connected else None},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+for p in (ROOT/'assets').glob('*.svg'): ET.parse(p)

@@ -202,13 +202,5 @@
       ]
     }
   ],
-  "guestbook": {
-    "comments": 0,
-    "reactions": {
-      "+1": 0,
-      "heart": 0,
-      "rocket": 0
-    }
-  },
   "music": null
 }

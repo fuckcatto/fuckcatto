@@ -1,91 +1,102 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg"><img src="assets/profile-dark.svg" alt="catto — animated GitHub mark" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg"><img src="assets/header-dark.svg" alt="catto. — animated official GitHub mark" width="100%"></picture>
 
-<p align="center"><a href="#projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/nav-projects-light.svg"><img src="assets/nav-projects-dark.svg" alt="Projects" width="24%"></picture></a> <a href="#music"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-music-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/nav-music-light.svg"><img src="assets/nav-music-dark.svg" alt="Music" width="24%"></picture></a> <a href="#guestbook"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-guestbook-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/nav-guestbook-light.svg"><img src="assets/nav-guestbook-dark.svg" alt="Guestbook" width="24%"></picture></a> <a href="#activity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/nav-activity-light.svg"><img src="assets/nav-activity-dark.svg" alt="Activity" width="24%"></picture></a></p>
+### Work
 
-### projects
+<p align="center"><a href="https://github.com/fuckcatto/Frame-ascii"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-frame-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-frame-light.svg"><img src="assets/project-frame-dark.svg" alt="frame/ — Image &amp; video → ASCII" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/softreset"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-reset-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-reset-light.svg"><img src="assets/project-reset-dark.svg" alt="softreset — PC diagnostic workflows" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/Soundmap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-quiet-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-quiet-light.svg"><img src="assets/project-quiet-dark.svg" alt="Quietmap — Music collection tools" width="32.5%"></picture></a></p>
 
-| project | |
-| :--- | ---: |
-| **[frame/](https://github.com/fuckcatto/Frame-ascii)** — image & video to ASCII | [↗](https://github.com/fuckcatto/Frame-ascii) |
-| **[softreset](https://github.com/fuckcatto/softreset)** — Windows diagnostics workspace | [↗](https://github.com/fuckcatto/softreset) |
-| **[Quietmap](https://github.com/fuckcatto/Soundmap)** — unofficial music collection tools | [↗](https://github.com/fuckcatto/Soundmap) |
+<a href="https://github.com/fuckcatto?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/all-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/all-light.svg"><img src="assets/all-dark.svg" alt="All repositories" width="100%"></picture></a>
 
-<details>
-<summary><b>Project details</b></summary>
-
-- **frame/** — browser-native rendering, ASCII video, character ramps, dithering and portable exports.
-- **softreset** — local-first diagnostic workflows, measured comparisons and printable reports.
-- **Quietmap** — artist guessing, collection estimates and authorized catalog lookup.
-
-[All repositories ↗](https://github.com/fuckcatto?tab=repositories)
-
-</details>
-
-### music
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/music-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/music-light.svg"><img src="assets/music-dark.svg" alt="Music: three curated artists" width="100%"></picture>
-
-[ nettspend ↗ ](https://open.spotify.com/search/Nettspend) · [ fakemink ↗ ](https://open.spotify.com/search/fakemink) · [ osamason ↗ ](https://open.spotify.com/search/OsamaSon)
-
-<details>
-<summary><b>Listening room</b></summary>
+### Music
 
 <!-- music:begin -->
-<sub>Curated picks, not a live listening history.</sub>
+<p align="center"><a href="https://open.spotify.com/search/Nettspend"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/music-0-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/music-0-light.svg"><img src="assets/music-0-dark.svg" alt="Nettspend on Spotify" width="32.5%"></picture></a> <a href="https://open.spotify.com/search/fakemink"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/music-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/music-1-light.svg"><img src="assets/music-1-dark.svg" alt="fakemink on Spotify" width="32.5%"></picture></a> <a href="https://open.spotify.com/search/OsamaSon"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/music-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/music-2-light.svg"><img src="assets/music-2-dark.svg" alt="OsamaSon on Spotify" width="32.5%"></picture></a></p>
 <!-- music:end -->
 
-</details>
-
-### guestbook
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/guest-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/guest-light.svg"><img src="assets/guest-dark.svg" alt="Guestbook — note and reaction counts" width="100%"></picture>
-
-[Sign guestbook ↗](https://github.com/fuckcatto/fuckcatto/issues/1#issue-comment-box) · [Read & react ↗](https://github.com/fuckcatto/fuckcatto/issues/1)
-
 <details>
-<summary>How to interact</summary>
-
-React on the public guestbook issue: 👍 wave, ❤️ heart mode, 🚀 launch mode. The profile animation updates after the next data refresh. Please keep comments project-related and never post private information.
-
-</details>
-
-### activity
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg"><img src="assets/activity-dark.svg" alt="Recent public repository commit history" width="100%"></picture>
-
-<!-- latest:begin -->
-<sub>[frame/ · 32bb6a8](https://github.com/fuckcatto/Frame-ascii/commit/32bb6a872ecf7a39a09a8574c8c24930282e55e5) · [softreset · 3629f8c](https://github.com/fuckcatto/softreset/commit/3629f8cacc6d2d40bb3ab9944d1730d855886e90) · [Quietmap · 81c41c5](https://github.com/fuckcatto/Soundmap/commit/81c41c590d7fa60471e7e8ce075100e7ae9b071c)</sub>
-<!-- latest:end -->
-
-<details>
-<summary>…</summary>
+<summary><b>Activity</b></summary>
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hidden-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/hidden-light.svg"><img src="assets/hidden-dark.svg" alt="Hidden room — animated GitHub mark" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg"><img src="assets/activity-dark.svg" alt="Latest public commit history, twelve revisions per project" width="100%"></picture>
 
-<details>
-<summary>open 0xCATT</summary>
-
-File not found. A hexadecimal value contains only 0–9 and A–F.
+<!-- revisions:begin -->
+<p align="center"><a href="https://github.com/fuckcatto/Frame-ascii/commit/32bb6a872ecf7a39a09a8574c8c24930282e55e5"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/revision-Frame-ascii-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/revision-Frame-ascii-light.svg"><img src="assets/revision-Frame-ascii-dark.svg" alt="frame/ latest commit" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/softreset/commit/3629f8cacc6d2d40bb3ab9944d1730d855886e90"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/revision-softreset-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/revision-softreset-light.svg"><img src="assets/revision-softreset-dark.svg" alt="softreset latest commit" width="32.5%"></picture></a> <a href="https://github.com/fuckcatto/Soundmap/commit/81c41c590d7fa60471e7e8ce075100e7ae9b071c"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/revision-Soundmap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/revision-Soundmap-light.svg"><img src="assets/revision-Soundmap-dark.svg" alt="Quietmap latest commit" width="32.5%"></picture></a></p>
+<!-- revisions:end -->
 
 </details>
 
 <details>
-<summary>open 0xC470</summary>
+<summary><b>Appearance</b></summary>
 
-**Access granted.**
+<br>
 
-You found the second hidden room.
+<p align="center"><img src="assets/swatch-graphite.svg" alt="graphite" width="19%"> <img src="assets/swatch-cherry.svg" alt="cherry" width="19%"> <img src="assets/swatch-cobalt.svg" alt="cobalt" width="19%"> <img src="assets/swatch-terminal.svg" alt="terminal" width="19%"> <img src="assets/swatch-paper.svg" alt="paper" width="19%"></p>
 
 <details>
-<summary>one last thing</summary>
+<summary>graphite</summary>
 
+<img src="assets/palette-graphite.svg" width="100%" alt="graphite artwork theme">
+
+</details>
+
+<details>
+<summary>cherry</summary>
+
+<img src="assets/palette-cherry.svg" width="100%" alt="cherry artwork theme">
+
+</details>
+
+<details>
+<summary>cobalt</summary>
+
+<img src="assets/palette-cobalt.svg" width="100%" alt="cobalt artwork theme">
+
+</details>
+
+<details>
+<summary>terminal</summary>
+
+<img src="assets/palette-terminal.svg" width="100%" alt="terminal artwork theme">
+
+</details>
+
+<details>
+<summary>paper</summary>
+
+<img src="assets/palette-paper.svg" width="100%" alt="paper artwork theme">
+
+</details>
+
+<sub>Theme previews. GitHub controls the surrounding page colors.</sub>
+
+</details>
+
+<details>
+<summary>···</summary>
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/secret-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/secret-light.svg"><img src="assets/secret-dark.svg" alt="Hidden GitHub mark" width="100%"></picture>
+
+<details>
+<summary>01</summary>
+
+`01000011 01000001 01010100`
+
+<details>
+<summary>CAT</summary>
+
+```text
+> access granted
+> catto found
 ```
-$ whoami
-catto
-$ exit
-```
+
+</details>
+
+<details>
+<summary>GIT</summary>
+
+Try again.
 
 </details>
 

@@ -157,7 +157,7 @@ def replay_cycle(data,theme,colors):
     if not changes:
         return svg(820,82,b+text(16,45,'No recent public commits',15,muted),'Development replay')
     def frame(i,c):
-        return (text(16,25,c['title'],16,fg,700)+text(804,25,c['date'][5:]+' · '+c['sha'][:7],12,muted,400,'text-anchor="end"')
+        return (text(16,25,'Development replay · '+c['title'],16,fg,700)+text(804,25,c['date'][5:]+' · '+c['sha'][:7],12,muted,400,'text-anchor="end"')
                 +text(16,49,shorten(c['message'],85),15,fg)
                 +''.join(f'<rect x="{16+j*18}" y="66" width="13" height="3" rx="1.5" fill="{fg if j==i else edge}"/>' for j in range(len(changes)))
                 +text(804,69,f'{i+1} / {len(changes)}',10,muted,400,'text-anchor="end"'))
@@ -203,7 +203,7 @@ def snippet(data):
     if changes:
         c=changes[0]
         url=f'https://github.com/{OWNER}/{c["repo"]}/commit/{c["sha"]}'
-        body+='\n\n### Code changes\n\n'+f'<a href="{url}">'+picture('diff-0','Code changes for '+c['title']+' · '+c['sha'][:7]+' · view full commit')+'</a>'
+        body+='\n\n'+f'<a href="{url}">'+picture('diff-0','Code changes for '+c['title']+' · '+c['sha'][:7]+' · view full commit')+'</a>'
     return body+'\n'
 
 def site_snippet(data,code=False):

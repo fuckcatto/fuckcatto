@@ -1,5 +1,5 @@
 # Profile
-The native GitHub README uses independent charcoal cards with a borderless identity header, a 52-week public repository sample, and separate technology and language panels. Language percentages are repository counts, not code bytes. The sampled activity uses up to 100 commits per selected public repo and is not the personal contribution calendar. The surrounding GitHub README chrome cannot be changed. Render Lab and Appearance are inline disclosures. Daily refresh runs scripts/update.py and scripts/dashboard.py.
+The native README uses theme-aware project cards and sampled public GitHub activity. Development replay is a compact list of recent public commits; expand a row to see actual file line counts, a short excerpt when available, and the full commit link. The daily workflow refreshes the data. GitHub's README cannot execute JavaScript or host a functional audio player.
 
 ## Interactive profile
-Enable GitHub Pages under Settings → Pages → Deploy from a branch → main → / (root). The site uses index.html and the existing profile assets. The native README links to the custom PROJECTS.md directory; the hosted site provides individual project views. No MP3 files or Spotify account authorization are required for artist links.
+Enable GitHub Pages under Settings → Pages → Deploy from a branch → main → / (root). The hosted profile includes replay navigation and a minimal local music player. See [music.md](music.md) for audio setup. The native README links to PROJECTS.md for the custom repository directory.

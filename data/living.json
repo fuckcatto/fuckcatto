@@ -60,22 +60,91 @@
       "message": "Document Studio IV and browser smoke-test procedure"
     }
   ],
-  "code_change": {
-    "sha": "09024a85e4a9dad1046215a4c33a6b0caa156fb6",
-    "additions": 467,
-    "deletions": 0,
-    "file_count": 8,
-    "files": [
-      {
+  "commit_details": {
+    "09024a85e4a9dad1046215a4c33a6b0caa156fb6": {
+      "sha": "09024a85e4a9dad1046215a4c33a6b0caa156fb6",
+      "additions": 467,
+      "deletions": 0,
+      "file_count": 8,
+      "files": [
+        {
+          "path": "beta/engine.js",
+          "additions": 437,
+          "deletions": 0
+        },
+        {
+          "path": "beta/app.js",
+          "additions": 16,
+          "deletions": 0
+        },
+        {
+          "path": "beta/index.html",
+          "additions": 10,
+          "deletions": 0
+        }
+      ],
+      "excerpt": {
         "path": "beta/engine.js",
-        "additions": 437,
-        "deletions": 0
-      },
-      {
-        "path": "beta/app.js",
-        "additions": 16,
-        "deletions": 0
+        "lines": [
+          "+const _$0 = 22050, _$1 = 44, _$2 = 8800, _$3 = 2 * Math.PI;",
+          "+const _$4 = () => { };",
+          "+const _$5 = () => Promise.resolve();",
+          "+let _$6, _$7, _$8;",
+          "+async function _$9() {"
+        ]
       }
-    ]
+    },
+    "3b7bad86df22872d07d8c9539799da7e82fe812d": {
+      "sha": "3b7bad86df22872d07d8c9539799da7e82fe812d",
+      "additions": 13,
+      "deletions": 22,
+      "file_count": 4,
+      "files": [
+        {
+          "path": "index.html",
+          "additions": 9,
+          "deletions": 5
+        },
+        {
+          "path": "convert.html",
+          "additions": 1,
+          "deletions": 10
+        },
+        {
+          "path": "style.css",
+          "additions": 2,
+          "deletions": 6
+        }
+      ],
+      "excerpt": {
+        "path": "convert.html",
+        "lines": [
+          "-<!doctype html>",
+          "-<main><div class=\"heading\"><h1>Convert audio<span>.</span></h1></div>"
+        ]
+      }
+    },
+    "32bb6a872ecf7a39a09a8574c8c24930282e55e5": {
+      "sha": "32bb6a872ecf7a39a09a8574c8c24930282e55e5",
+      "additions": 11,
+      "deletions": 2,
+      "file_count": 1,
+      "files": [
+        {
+          "path": "README.md",
+          "additions": 11,
+          "deletions": 2
+        }
+      ],
+      "excerpt": {
+        "path": "README.md",
+        "lines": [
+          "-# frame/ studio",
+          "+# frame/ studio IV",
+          "+## Studio IV",
+          "+| MP4 / WebM | — | Real-time recording, browser dependent |"
+        ]
+      }
+    }
   }
 }

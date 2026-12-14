@@ -65,6 +65,10 @@ def code_details(change):
     except (urllib.error.URLError,KeyError,ValueError,TimeoutError):
         return None
 
+def shorten(value,n):
+    value=str(value)
+    return value if len(value)<=n else value[:n-1]+'…'
+
 def text(x,y,s,size,fill,weight=400,extra=''):
     return f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" font-size="{size}" font-weight="{weight}" fill="{fill}" {extra}>{escape(str(s))}</text>'
 def svg(w,h,body,description):
@@ -142,29 +146,43 @@ def generate(data, seasonal_date=None):
                     if days>=0:status='Launch today' if days==0 else f'Launch in {days} days'
             b=card(220,29,panel,edge)+text(9,19,label+' · '+status,10,fg,500)
             save(f'release-{name}-{theme}.svg',svg(220,29,b,label+' '+status))
+    generate_replay(data)
     return dict(season=season,recent=recent,pace=pace,counts=counts,dates=[d.isoformat() for d in dates],total=sum(counts),active=sum(n>0 for n in counts))
+
+def generate_replay(data):
+    changes=data.get('changes',[])[:3]
+    for theme,(panel,edge,fg,muted,empty,green) in THEMES.items():
+        red='#e47c82' if theme=='dark' else '#a83c43'
+        inset='#111315' if theme=='dark' else '#e6e0d5'
+        for i,c in enumerate(changes):
+            q=(data.get('commit_details') or {}).get(c['sha'])
+            b=card(820,64,panel,edge)+text(16,24,c['title'],16,fg,700)+text(804,24,c['date'][5:]+' · '+c['sha'][:7],12,muted,400,'text-anchor="end"')+text(16,46,shorten(c['message'],72),15,fg)+text(804,46,'+',18,muted,400,'text-anchor="end"')
+            save(f'replay-{i}-{theme}.svg',svg(820,64,b,c['title']+' '+c['message']+' — expand code changes'))
+            b=card(820,148,panel,edge)+text(16,24,'Code changes',15,fg,700)+text(804,24,'View commit ↗',12,muted,400,'text-anchor="end"')
+            if q:
+                b+=text(16,48,str(q['file_count'])+' changed file'+('s' if q['file_count']!=1 else ''),13,muted)+text(735,48,'−'+str(q['deletions']),13,red,600,'text-anchor="end"')+text(804,48,'+'+str(q['additions']),13,green,600,'text-anchor="end"')
+                b+=f'<rect x="12" y="59" width="796" height="77" rx="4" fill="{inset}"/>'
+                for j,f in enumerate(q['files'][:3]):
+                    y=78+j*22
+                    b+=text(23,y,shorten(f['path'],66),13,fg)+text(735,y,'−'+str(f['deletions']),12,red,600,'text-anchor="end"')+text(795,y,'+'+str(f['additions']),12,green,600,'text-anchor="end"')
+            else:
+                b+=text(16,72,'File statistics unavailable. Open the commit for details.',13,muted)
+            save(f'diff-{i}-{theme}.svg',svg(820,148,b,'Code changes — open full commit'))
+
+
 def picture(stem,alt,width='100%'):
     return f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/living/{stem}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/living/{stem}-light.svg"><img src="assets/living/{stem}-dark.svg" alt="{escape(alt, {chr(34):"&quot;"})}" width="{width}"></picture>'
 
+
 def snippet(data):
-    e=lambda value:html_escape(str(value))
     lines=[]
-    for c in data.get('changes',[])[:3]:
-        url=f'https://github.com/{OWNER}/{c["repo"]}/commit/{c["sha"]}'
+    for i,c in enumerate(data.get('changes',[])[:3]):
         q=(data.get('commit_details') or {}).get(c['sha'])
-        body=f'<details class="commit-entry"><summary><strong>{e(c["title"])}</strong> · <code>{e(c["date"][5:])}</code> · {e(c["message"])}</summary>\n<div class="commit-body">\n'
-        if q:
-            body+=f'<p><strong>Code changes</strong> · <code>{e(c["sha"][:7])}</code> · {q["file_count"]} changed files · <code>+{q["additions"]} / −{q["deletions"]}</code></p>\n'
-            if q['files']:
-                rows=''.join(f'<tr><td><code>{e(f["path"])}</code></td><td align="right">+{f["additions"]}</td><td align="right">−{f["deletions"]}</td></tr>' for f in q['files'])
-                body+='<table><thead><tr><th align="left">Most changed files</th><th align="right">Added</th><th align="right">Removed</th></tr></thead><tbody>'+rows+'</tbody></table>\n'
-            excerpt=q.get('excerpt')
-            if excerpt:
-                body+=f'<details class="diff-entry"><summary>Code excerpt · {e(excerpt["path"])}</summary><pre><code>'+e('\n'.join(excerpt['lines']))+'</code></pre></details>\n'
-        else:
-            body+='<p>File statistics unavailable. Open the commit for details.</p>\n'
-        body+=f'<p><a href="{e(url)}">View full commit ↗</a></p>\n</div></details>'
-        lines.append(body)
+        url=f'https://github.com/{OWNER}/{c["repo"]}/commit/{c["sha"]}'
+        summary=picture(f'replay-{i}',c['title']+' · '+c['date']+' · '+c['message']+' · expand code changes')
+        alt=(f'Code changes: {q["file_count"]} files, +{q["additions"]}, −{q["deletions"]}. Open full commit' if q else 'Open full commit')
+        detail=picture(f'diff-{i}',alt)
+        lines.append(f'<details class="commit-entry">\n<summary>{summary}</summary>\n<p align="center"><a href="{url}">{detail}</a></p>\n</details>')
     return '\n\n'.join(lines)+'\n'
 
 if __name__=='__main__':

@@ -128,6 +128,9 @@ def generate(data, seasonal_date=None):
         # Native README header: background effects and mascot in one SVG image.
         hero=ambience(season)+text(16,62,'catto',44,fg,700)+text(119,62,'.',44,('#d28455' if theme=='dark' else '#9b4828') if season=='autumn' else ('#e05862' if theme=='dark' else '#b04442'),700)+text(18,84,'Building software & creative tools.',13,muted)+f'<svg x="704" y="0" width="100" height="100" viewBox="0 0 128 128">{body}</svg>'
         save(f'hero-{theme}.svg',svg(820,100,hero,f'catto. profile header, {season}'))
+        # Keep the clickable social links outside the SVG, immediately beneath the copy.
+        copy=hero.split('<svg x="704" y="0"',1)[0].replace('y="62"','y="49"').replace('x="18" y="84"','x="18" y="73"')
+        save(f'hero-copy-{theme}.svg',svg(620,80,copy,f'catto. profile header, {season}'))
         # Animated proportional language bar, not falsely presented as byte share.
         b=card(360,126,panel,edge)+text(12,19,'Languages',13,fg,650)+text(348,19,'By repository',10,muted,400,'text-anchor="end"');x=12
         for i,(name,n) in enumerate(langs):

@@ -126,8 +126,8 @@ def generate(data, seasonal_date=None):
         save(f'mascot-{theme}.svg',svg(128,128,body,f'GitHub mark; {season} artwork; {recent} sampled commits in seven days'))
         save(f'ambience-{theme}.svg',svg(820,128,ambience(season),f'{season} ambient artwork'))
         # Native README header: background effects and mascot in one SVG image.
-        hero=ambience(season)+text(16,62,'catto',44,fg,700)+text(119,62,'.',44,('#d28455' if theme=='dark' else '#9b4828') if season=='autumn' else ('#e05862' if theme=='dark' else '#b04442'),700)+text(18,84,'Building software & creative tools.',13,muted)+f'<svg x="676" y="0" width="128" height="128" viewBox="0 0 128 128">{body}</svg>'
-        save(f'hero-{theme}.svg',svg(820,128,hero,f'catto. profile header, {season}'))
+        hero=ambience(season)+text(16,62,'catto',44,fg,700)+text(119,62,'.',44,('#d28455' if theme=='dark' else '#9b4828') if season=='autumn' else ('#e05862' if theme=='dark' else '#b04442'),700)+text(18,84,'Building software & creative tools.',13,muted)+f'<svg x="704" y="0" width="100" height="100" viewBox="0 0 128 128">{body}</svg>'
+        save(f'hero-{theme}.svg',svg(820,100,hero,f'catto. profile header, {season}'))
         # Animated proportional language bar, not falsely presented as byte share.
         b=card(360,126,panel,edge)+text(12,19,'Languages',13,fg,650)+text(348,19,'By repository',10,muted,400,'text-anchor="end"');x=12
         for i,(name,n) in enumerate(langs):

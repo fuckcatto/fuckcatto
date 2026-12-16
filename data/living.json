@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-15",
-  "public_repositories": 14,
+  "as_of": "2026-12-16",
+  "public_repositories": 15,
   "stars": 0,
   "project_releases": {
     "formline": {
@@ -15,12 +15,14 @@
     }
   },
   "counts": {
+    "2026-12-16": 18,
+    "2026-12-15": 19,
     "2026-11-24": 28,
     "2026-11-13": 16,
     "2026-12-09": 31,
     "2026-12-08": 17,
     "2026-11-23": 62,
-    "2026-11-22": 47,
+    "2026-11-22": 45,
     "2026-11-25": 5,
     "2026-11-30": 19,
     "2026-11-20": 9,
@@ -52,115 +54,72 @@
   },
   "changes": [
     {
-      "repo": "resona",
-      "title": "Resona",
-      "date": "2026-12-14",
-      "timestamp": "2026-12-14T03:12:39Z",
-      "sha": "09024a85e4a9dad1046215a4c33a6b0caa156fb6",
-      "message": "Publish separate experimental audio beta for Studio feedback"
-    },
-    {
-      "repo": "resona",
-      "title": "Resona",
-      "date": "2026-12-14",
-      "timestamp": "2026-12-14T02:24:28Z",
-      "sha": "3b7bad86df22872d07d8c9539799da7e82fe812d",
-      "message": "Ship minimal Resona interface with in-place conversion and playback"
+      "repo": "Frame-ascii",
+      "title": "frame/",
+      "date": "2026-12-16",
+      "timestamp": "2026-12-16T03:45:49Z",
+      "sha": "7413bcb1ba042608bab51c5b5185a9d2dce35dbb",
+      "message": "Distinguish product use from source-code permissions"
     },
     {
       "repo": "Frame-ascii",
       "title": "frame/",
-      "date": "2026-11-24",
-      "timestamp": "2026-11-24T21:53:51Z",
-      "sha": "32bb6a872ecf7a39a09a8574c8c24930282e55e5",
-      "message": "Document Studio IV and browser smoke-test procedure"
+      "date": "2026-12-16",
+      "timestamp": "2026-12-16T03:45:46Z",
+      "sha": "2a99dee5997b766815f5d34a465e9750d28fb0f6",
+      "message": "Clarify source-code access status"
+    },
+    {
+      "repo": "nothing",
+      "title": "nothing.",
+      "date": "2026-12-16",
+      "timestamp": "2026-12-16T03:45:41Z",
+      "sha": "8dbb116961c84002d9d6162e624d53a0abffb6ea",
+      "message": "Distinguish product use from source-code permissions"
     }
   ],
   "commit_details": {
-    "09024a85e4a9dad1046215a4c33a6b0caa156fb6": {
-      "sha": "09024a85e4a9dad1046215a4c33a6b0caa156fb6",
-      "additions": 467,
-      "deletions": 0,
-      "file_count": 8,
-      "files": [
-        {
-          "path": "beta/engine.js",
-          "additions": 437,
-          "deletions": 0
-        },
-        {
-          "path": "beta/app.js",
-          "additions": 16,
-          "deletions": 0
-        },
-        {
-          "path": "beta/index.html",
-          "additions": 10,
-          "deletions": 0
-        }
-      ],
-      "excerpt": {
-        "path": "beta/engine.js",
-        "lines": [
-          "+const _$0 = 22050, _$1 = 44, _$2 = 8800, _$3 = 2 * Math.PI;",
-          "+const _$4 = () => { };",
-          "+const _$5 = () => Promise.resolve();",
-          "+let _$6, _$7, _$8;",
-          "+async function _$9() {"
-        ]
-      }
-    },
-    "3b7bad86df22872d07d8c9539799da7e82fe812d": {
-      "sha": "3b7bad86df22872d07d8c9539799da7e82fe812d",
-      "additions": 13,
-      "deletions": 22,
-      "file_count": 4,
-      "files": [
-        {
-          "path": "index.html",
-          "additions": 9,
-          "deletions": 5
-        },
-        {
-          "path": "convert.html",
-          "additions": 1,
-          "deletions": 10
-        },
-        {
-          "path": "style.css",
-          "additions": 2,
-          "deletions": 6
-        }
-      ],
-      "excerpt": {
-        "path": "convert.html",
-        "lines": [
-          "-<!doctype html>",
-          "-<main><div class=\"heading\"><h1>Convert audio<span>.</span></h1></div>"
-        ]
-      }
-    },
-    "32bb6a872ecf7a39a09a8574c8c24930282e55e5": {
-      "sha": "32bb6a872ecf7a39a09a8574c8c24930282e55e5",
-      "additions": 11,
+    "7413bcb1ba042608bab51c5b5185a9d2dce35dbb": {
+      "sha": "7413bcb1ba042608bab51c5b5185a9d2dce35dbb",
+      "additions": 2,
       "deletions": 2,
       "file_count": 1,
       "files": [
         {
           "path": "README.md",
-          "additions": 11,
+          "additions": 2,
           "deletions": 2
         }
       ],
-      "excerpt": {
-        "path": "README.md",
-        "lines": [
-          "-# frame/ studio",
-          "+# frame/ studio IV",
-          "+## Studio IV",
-          "+| MP4 / WebM | — | Real-time recording, browser dependent |"
-        ]
-      }
+      "excerpt": null
+    },
+    "2a99dee5997b766815f5d34a465e9750d28fb0f6": {
+      "sha": "2a99dee5997b766815f5d34a465e9750d28fb0f6",
+      "additions": 1,
+      "deletions": 1,
+      "file_count": 1,
+      "files": [
+        {
+          "path": "docs/readme/access.svg",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "excerpt": null
+    },
+    "8dbb116961c84002d9d6162e624d53a0abffb6ea": {
+      "sha": "8dbb116961c84002d9d6162e624d53a0abffb6ea",
+      "additions": 2,
+      "deletions": 2,
+      "file_count": 1,
+      "files": [
+        {
+          "path": "README.md",
+          "additions": 2,
+          "deletions": 2
+        }
+      ],
+      "excerpt": null
     }
   }
 }

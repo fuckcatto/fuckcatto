@@ -1,11 +1,27 @@
 {
-  "as_of": "2026-12-14",
-  "public_repositories": 13,
+  "as_of": "2026-12-16",
+  "public_repositories": 14,
   "projects": [
     {
       "repo": "Frame-ascii",
       "title": "frame/",
       "commits": [
+        {
+          "sha": "7413bcb1ba042608bab51c5b5185a9d2dce35dbb",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "2a99dee5997b766815f5d34a465e9750d28fb0f6",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "26a65498a5f800f68440c418179744161d62e5ff",
+          "date": "2026-12-15"
+        },
+        {
+          "sha": "7734cb1083dc22b5e923bf466e45573bdf71d17d",
+          "date": "2026-12-15"
+        },
         {
           "sha": "32bb6a872ecf7a39a09a8574c8c24930282e55e5",
           "date": "2026-11-24"
@@ -63,6 +79,30 @@
       "repo": "softreset",
       "title": "softreset",
       "commits": [
+        {
+          "sha": "938f3e940601d08749492497b49197a16f7339eb",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "926dc262d84f65c9e80145462e59ceaa914d8d43",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "9b97fb9343f122bd296f97843010c024858abef8",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "36d58b37d8a89a35747f39da1c8c40c4dc149cbd",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "5706d1f22d64918751cca736e63230b1c151db12",
+          "date": "2026-12-15"
+        },
+        {
+          "sha": "74059386dc2ac637eb5878513fd8503eece7a8b4",
+          "date": "2026-12-15"
+        },
         {
           "sha": "3629f8cacc6d2d40bb3ab9944d1730d855886e90",
           "date": "2026-11-13"
@@ -136,6 +176,22 @@
       "repo": "Soundmap",
       "title": "Quietmap",
       "commits": [
+        {
+          "sha": "a7cc526b7777a90b7bb3ef0c583cd64898f729fa",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "294e51ceda815bfcec1760b8062e22f307f3de11",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "1c8ae23ac4a1bb4584c129b6d570b5d3b2840562",
+          "date": "2026-12-15"
+        },
+        {
+          "sha": "f2b40778ae3421c808ac07a789789cdb919849bb",
+          "date": "2026-12-15"
+        },
         {
           "sha": "81c41c590d7fa60471e7e8ce075100e7ae9b071c",
           "date": "2026-12-09"
@@ -337,6 +393,14 @@
       "repo": "formline",
       "title": "formline",
       "commits": [
+        {
+          "sha": "7d3c1710ff9162b1b8c31119a9509661e5f7445c",
+          "date": "2026-12-15"
+        },
+        {
+          "sha": "addb2e502cd83ae5ea01e1812f2e0e003aea82cd",
+          "date": "2026-12-15"
+        },
         {
           "sha": "21e9cccecf2d17bf7f55c12a5ce123b0451ea6e5",
           "date": "2026-11-24"
@@ -728,14 +792,6 @@
         {
           "sha": "b0de1cba2f5757a505390cf20c65c3a11aa054ae",
           "date": "2026-11-22"
-        },
-        {
-          "sha": "278405b992bf7138650c9bbf6455dc7060b587c1",
-          "date": "2026-11-22"
-        },
-        {
-          "sha": "8fe8a4923f8ab5bdf07bf76e597e49ac6e8722a5",
-          "date": "2026-11-22"
         }
       ],
       "language": "JavaScript",
@@ -746,6 +802,14 @@
       "repo": "kyro",
       "title": "kyro",
       "commits": [
+        {
+          "sha": "d289de2fe3531cb3dbfbf2b7f07115def71077f2",
+          "date": "2026-12-15"
+        },
+        {
+          "sha": "d59363a4f8c536bb2fbb7fdeedf698e6e7c38f6d",
+          "date": "2026-12-15"
+        },
         {
           "sha": "540e3a9fe03b075a05fcf9f1f8fd0a9c5f29721d",
           "date": "2026-11-25"
@@ -815,6 +879,26 @@
       "repo": "app",
       "title": "app",
       "commits": [
+        {
+          "sha": "f6cf871f58710b62fd3012291774d5d7ba7f0872",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "bb3518b0078213f87fc649075003de0a78f4a71a",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "b0513258e2d9eded50d4790af96380a66172bbe4",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "f8c0a4192befdfbe0e6ab69bc9fae7d86657c7d1",
+          "date": "2026-12-15"
+        },
+        {
+          "sha": "b85516bb6cb5891d6da25444f6811ae37e3073ec",
+          "date": "2026-12-15"
+        },
         {
           "sha": "f020579d14e800c36c84a574899859602b6cfc15",
           "date": "2026-11-30"
@@ -932,6 +1016,22 @@
       "repo": "bs-idk",
       "title": "bs-idk",
       "commits": [
+        {
+          "sha": "52859642af515115f0053d48469ce47443c1ad55",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "d8bc1dbebe24ceb42ec0e46d6b2ca8de3cd1bfd6",
+          "date": "2026-12-16"
+        },
+        {
+          "sha": "8eee514c631ce400196681512c19767f1aa555f2",
+          "date": "2026-12-15"
+        },
+        {
+          "sha": "10ce03b8d086067a817544fc1a22a6e18ce7494b",
+          "date": "2026-12-15"
+        },
         {
           "sha": "efa627342e5c2c2c9677e14e297be4669102cda4",
           "date": "2026-12-01"

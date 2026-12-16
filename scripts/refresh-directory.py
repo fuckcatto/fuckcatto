@@ -15,6 +15,8 @@ for item in items:
     u='https://api.github.com/repos/fuckcatto/'+item['id']
     meta=get(u)
     if meta.get('private') or meta.get('visibility')!='public': raise SystemExit('Refusing to publish nonpublic metadata')
+    changes=get(u+'/commits?per_page=3')
+    item['history']=[dict(sha=x['sha'],title=x['commit']['message'].splitlines()[0][:180] if x['commit']['message'] else 'Commit',date=x['commit']['committer']['date'][:10],url=x['html_url']) for x in changes]
     rel=get(u+'/releases?per_page=20')
     rel=sorted((x for x in rel if not x['draft'] and x.get('published_at')),key=lambda x:x['published_at'],reverse=True)
     item.update(stars=meta['stargazers_count'],forks=meta['forks_count'],updated=meta['pushed_at'],language=meta['language'])

@@ -10,7 +10,7 @@
 
 ### Other projects
 
-<p align="center"><a href="https://github.com/fuckcatto/softreset"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/policy-softreset-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/policy-softreset-light.svg"><img src="assets/portfolio/policy-softreset-dark.svg" alt="Softreset — CLOSED SOURCE" width="49%"></picture></a> <a href="https://github.com/fuckcatto/formline"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/policy-formline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/policy-formline-light.svg"><img src="assets/portfolio/policy-formline-dark.svg" alt="Formline — POLICY UNSPECIFIED" width="49%"></picture></a></p>
+<p align="center"><a href="https://github.com/fuckcatto/softreset"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/policy-softreset-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/policy-softreset-light.svg"><img src="assets/portfolio/policy-softreset-dark.svg" alt="Softreset — closed source; public workspace, restricted console" width="49%"></picture></a> <a href="https://github.com/fuckcatto/formline"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/policy-formline-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/policy-formline-light.svg"><img src="assets/portfolio/policy-formline-dark.svg" alt="Formline — POLICY UNSPECIFIED" width="49%"></picture></a></p>
 
 <p align="center"><a href="https://github.com/fuckcatto/bs-idk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/policy-bs-idk-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/policy-bs-idk-light.svg"><img src="assets/portfolio/policy-bs-idk-dark.svg" alt="Broke Studios — CLOSED SOURCE" width="49%"></picture></a> <a href="https://github.com/fuckcatto/kyro"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio/policy-kyro-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio/policy-kyro-light.svg"><img src="assets/portfolio/policy-kyro-dark.svg" alt="Portfolio — PUBLIC VIEWING" width="49%"></picture></a></p>
 
@@ -26,6 +26,6 @@ Quietmap is abandoned and closed-source. The inactive `quiet` repository and emp
 
 <details><summary>Project access</summary>
 
-Public visibility is not an open-source license. Each project README explains source-code permissions separately from product availability. Closed-source products can be used as intended when available. Softreset Console is part of Softreset.
+Public visibility is not an open-source license. Each project README explains source-code permissions separately from product availability. Closed-source products can be used as intended when permitted. Softreset's web workspace is public-use; its Windows console is restricted to authorized users.
 
 </details>

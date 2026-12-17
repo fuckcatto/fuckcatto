@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-16",
-  "public_repositories": 15,
+  "as_of": "2026-12-17",
+  "public_repositories": 16,
   "stars": 0,
   "project_releases": {
     "formline": {
@@ -15,14 +15,14 @@
     }
   },
   "counts": {
-    "2026-12-16": 18,
+    "2026-12-16": 26,
     "2026-12-15": 19,
     "2026-11-24": 28,
     "2026-11-13": 16,
     "2026-12-09": 31,
     "2026-12-08": 17,
     "2026-11-23": 62,
-    "2026-11-22": 45,
+    "2026-11-22": 44,
     "2026-11-25": 5,
     "2026-11-30": 19,
     "2026-11-20": 9,
@@ -57,69 +57,120 @@
       "repo": "Frame-ascii",
       "title": "frame/",
       "date": "2026-12-16",
-      "timestamp": "2026-12-16T03:45:49Z",
-      "sha": "7413bcb1ba042608bab51c5b5185a9d2dce35dbb",
-      "message": "Distinguish product use from source-code permissions"
+      "timestamp": "2026-12-16T16:14:12Z",
+      "sha": "eb75a44218c1ab773d89a42723b2b96164bf4ce1",
+      "message": "Add branded visual feature panels and development information"
     },
     {
-      "repo": "Frame-ascii",
-      "title": "frame/",
+      "repo": "resona",
+      "title": "Resona",
       "date": "2026-12-16",
-      "timestamp": "2026-12-16T03:45:46Z",
-      "sha": "2a99dee5997b766815f5d34a465e9750d28fb0f6",
-      "message": "Clarify source-code access status"
+      "timestamp": "2026-12-16T16:14:06Z",
+      "sha": "914bb2d0e27fa7cbfc3ce68f4f7854be40c97d89",
+      "message": "Add branded visual feature panels and development information"
     },
     {
       "repo": "nothing",
       "title": "nothing.",
       "date": "2026-12-16",
-      "timestamp": "2026-12-16T03:45:41Z",
-      "sha": "8dbb116961c84002d9d6162e624d53a0abffb6ea",
-      "message": "Distinguish product use from source-code permissions"
+      "timestamp": "2026-12-16T16:13:59Z",
+      "sha": "90742e0fe1fb1c229c69bd63aeca437d28870895",
+      "message": "Add branded visual feature panels and development information"
     }
   ],
   "commit_details": {
-    "7413bcb1ba042608bab51c5b5185a9d2dce35dbb": {
-      "sha": "7413bcb1ba042608bab51c5b5185a9d2dce35dbb",
-      "additions": 2,
-      "deletions": 2,
-      "file_count": 1,
+    "eb75a44218c1ab773d89a42723b2b96164bf4ce1": {
+      "sha": "eb75a44218c1ab773d89a42723b2b96164bf4ce1",
+      "additions": 18,
+      "deletions": 0,
+      "file_count": 5,
       "files": [
         {
           "path": "README.md",
-          "additions": 2,
-          "deletions": 2
-        }
-      ],
-      "excerpt": null
-    },
-    "2a99dee5997b766815f5d34a465e9750d28fb0f6": {
-      "sha": "2a99dee5997b766815f5d34a465e9750d28fb0f6",
-      "additions": 1,
-      "deletions": 1,
-      "file_count": 1,
-      "files": [
+          "additions": 14,
+          "deletions": 0
+        },
         {
-          "path": "docs/readme/access.svg",
+          "path": "docs/readme/logo.svg",
           "additions": 1,
-          "deletions": 1
+          "deletions": 0
+        },
+        {
+          "path": "docs/readme/overview-dark.svg",
+          "additions": 1,
+          "deletions": 0
         }
       ],
-      "excerpt": null
+      "excerpt": {
+        "path": "README.md",
+        "lines": [
+          "+</details>",
+          "+<details><summary><b>Development record &amp; technical information</b></summary>",
+          "+Split preview, custom looks, PNG, SVG, text and browser-dependent video export."
+        ]
+      }
     },
-    "8dbb116961c84002d9d6162e624d53a0abffb6ea": {
-      "sha": "8dbb116961c84002d9d6162e624d53a0abffb6ea",
-      "additions": 2,
-      "deletions": 2,
-      "file_count": 1,
+    "914bb2d0e27fa7cbfc3ce68f4f7854be40c97d89": {
+      "sha": "914bb2d0e27fa7cbfc3ce68f4f7854be40c97d89",
+      "additions": 18,
+      "deletions": 0,
+      "file_count": 5,
       "files": [
         {
           "path": "README.md",
-          "additions": 2,
-          "deletions": 2
+          "additions": 14,
+          "deletions": 0
+        },
+        {
+          "path": "docs/readme/logo.svg",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "path": "docs/readme/overview-dark.svg",
+          "additions": 1,
+          "deletions": 0
         }
       ],
-      "excerpt": null
+      "excerpt": {
+        "path": "README.md",
+        "lines": [
+          "+<details><summary><b>Development record &amp; technical information</b></summary>",
+          "+Browser audio reconstruction; Roblox playback remains experimental.",
+          "+</details>"
+        ]
+      }
+    },
+    "90742e0fe1fb1c229c69bd63aeca437d28870895": {
+      "sha": "90742e0fe1fb1c229c69bd63aeca437d28870895",
+      "additions": 17,
+      "deletions": 0,
+      "file_count": 5,
+      "files": [
+        {
+          "path": "README.md",
+          "additions": 13,
+          "deletions": 0
+        },
+        {
+          "path": "docs/readme/logo.svg",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "path": "docs/readme/overview-dark.svg",
+          "additions": 1,
+          "deletions": 0
+        }
+      ],
+      "excerpt": {
+        "path": "README.md",
+        "lines": [
+          "+<details><summary><b>Development record &amp; technical information</b></summary>",
+          "+Dock, search and community extension marketplace (planned).",
+          "+</details>"
+        ]
+      }
     }
   }
 }
